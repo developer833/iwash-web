@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { site } from "@/lib/site";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -108,6 +109,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CallButton />
           <WhatsAppButton />
         </MotionProvider>
+        <Script id="gtm-init">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+        </Script>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-5BWKMZM9" />
       </body>
     </html>
   );
