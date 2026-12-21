@@ -20,11 +20,24 @@ function erpImagePatterns(): NonNullable<NextConfig["images"]>["remotePatterns"]
 const nextConfig: NextConfig = {
   images: { remotePatterns: erpImagePatterns() },
   redirects: async () => [
+    // One address for search engines: send www to the bare domain.
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "www.iwashlaundry.com" }],
+      destination: "https://iwashlaundry.com/:path*",
+      permanent: true,
+    },
     { source: "/book", destination: "/download", permanent: true },
     { source: "/track", destination: "/download", permanent: true },
+    // Pages from the previous website that Google still lists.
+    { source: "/services", destination: "/#services", permanent: true },
+    { source: "/services/blanket-cleaning", destination: "/services/blankets", permanent: true },
+    { source: "/services/commercial-laundry", destination: "/laundry-for-businesses", permanent: true },
+    { source: "/about", destination: "/", permanent: true },
   ],
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   cacheComponents: true,
   partialPrefetching: true,

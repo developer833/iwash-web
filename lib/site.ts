@@ -36,7 +36,7 @@ export const site = {
   region: "Kerala",
   tagline: "Laundry and dry cleaning, picked up and delivered all over Kerala",
   description:
-    "iWash picks up your laundry and dry cleaning from your door anywhere in Kerala, cleans and finishes every garment with care, and delivers it back. New customers get 50% off their first order in the app.",
+    "Doorstep laundry and dry cleaning pickup and delivery from iWash in Kochi and across Kerala. New customers get 50% off their first order in the app.",
   logo: { src: "/logo.png", width: 375, height: 208 },
 
   /** Launch offer, shown in the hero, the offer band and the download section. */
@@ -71,6 +71,12 @@ export const site = {
   },
 
   hours: null as SiteHours | null,
+
+  /** Confirmed by the business. Charges for faster delivery come from the live price list. */
+  delivery: {
+    standardDays: 2,
+    summary: "Standard delivery is free and takes 2 days. Next-day and same-day delivery are paid options.",
+  },
 
   address: {
     street: "No 24/1701, 2nd Floor, KC Arcade, Near TV Center, Cochin Special Economic Zone",
@@ -113,7 +119,12 @@ export const site = {
     { href: "/#how-it-works", label: "How it works" },
     { href: "/laundry-service-kochi", label: "Laundry service in Kochi" },
     { href: "/prices", label: "Affordable prices" },
+    { href: "/testimonials", label: "Testimonials" },
+    { href: "/locations", label: "Pickup areas" },
+    { href: "/blog", label: "Laundry guides" },
+    { href: "/laundry-for-businesses", label: "Business laundry" },
     { href: "/#faq", label: "FAQ" },
+    { href: "/contact", label: "Contact us" },
     { href: "/download", label: "Schedule a pickup" },
     { href: "/download#download", label: "Download the app" },
   ],
@@ -122,7 +133,8 @@ export const site = {
     { href: "/#how-it-works", label: "How it works" },
     { href: "/#services", label: "Services" },
     { href: "/prices", label: "Prices" },
-    { href: "/#areas", label: "Locations" },
+    { href: "/testimonials", label: "Testimonials" },
+    { href: "/locations", label: "Locations" },
   ],
 
   /** Services as the ERP records them: wash and fold, ironing, with pickup and delivery. */
@@ -155,7 +167,7 @@ export const site = {
     { id: "pickup", title: "Pickup", text: "We collect your laundry from your door." },
     { id: "care", title: "Care", text: "Each garment is sorted, inspected, washed and dried." },
     { id: "finish", title: "Finish", text: "Steamed, pressed or folded, then packed." },
-    { id: "deliver", title: "Deliver", text: "Back to your doorstep, ready to put away." },
+    { id: "deliver", title: "Deliver", text: "Back to your doorstep: free in 2 days, or sooner with a paid option." },
   ],
 
   faqs: [
@@ -173,7 +185,11 @@ export const site = {
     },
     {
       q: "What services do you offer?",
-      a: "Wash and fold, and ironing, with pickup from and delivery to your door. For dry cleaning, call us for a quote.",
+      a: "Wash and fold, ironing, bedding, curtain, carpet and shoe cleaning, with pickup from and delivery to your door. For dry cleaning, call us for a quote.",
+    },
+    {
+      q: "How long does delivery take?",
+      a: "Standard delivery is free and takes 2 days. Next-day and same-day delivery are paid options. For bulky or delicate items, confirm the date when you book.",
     },
     {
       q: "How is the price worked out?",

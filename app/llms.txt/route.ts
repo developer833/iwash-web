@@ -1,3 +1,6 @@
+import { articles } from "@/lib/articles";
+import { audiences } from "@/lib/audiences";
+import { servicePages } from "@/lib/servicePages";
 import { site } from "@/lib/site";
 
 export function GET() {
@@ -14,7 +17,15 @@ export function GET() {
     `- [Home](${site.url}/): Services, how it works, service areas and FAQ`,
     `- [Laundry service in Kochi](${site.url}/laundry-service-kochi): Pickup and delivery across Kochi for laundry, ironing and dry cleaning`,
     `- [Prices](${site.url}/prices): Current price list per item, GST included`,
+    `- [Customer testimonials](${site.url}/testimonials): Video stories from iWash customers`,
+    `- [Contact](${site.url}/contact): Phone, WhatsApp, email and address`,
     `- [Get the app](${site.url}/download): Download the app and schedule a pickup`,
+    "",
+    ...audiences.map((a) => `- [${a.heading}](${site.url}/${a.slug}): ${a.description}`),
+    "",
+    "## Guides",
+    "",
+    ...articles.map((a) => `- [${a.title}](${site.url}/blog/${a.slug}): ${a.description}`),
     "",
     "## Service areas",
     "",
@@ -22,7 +33,7 @@ export function GET() {
     "",
     "## Services",
     "",
-    ...site.services.map((s) => `- ${s.name}: ${s.summary}`),
+    ...servicePages.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.description}`),
     "",
     "## How it works",
     "",

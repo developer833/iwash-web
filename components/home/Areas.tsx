@@ -21,6 +21,15 @@ export function Areas() {
           </p>
         </div>
 
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
+          <Link href="/laundry-service-kochi" className="text-iwash-primary underline underline-offset-4">
+            Laundry service in Kochi
+          </Link>
+          <Link href="/locations" className="text-iwash-primary underline underline-offset-4">
+            All pickup areas
+          </Link>
+        </p>
+
         <Reveal stagger className="mt-10 border-t border-iwash-neutral/15 md:mt-16">
           {site.areas.map((area, i) => (
             <RevealItem key={area.slug}>

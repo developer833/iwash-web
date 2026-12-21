@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -16,13 +15,15 @@ import {
 import { easeOut } from "@/lib/motion";
 import { site } from "@/lib/site";
 import { HangingOffer } from "@/components/home/HangingOffer";
+import styles from "./Hero.module.css";
 
 const rotating = ["shirts", "sarees", "bed linen", "uniforms", "towels"] as const;
 const ticker = ["Wash", "Iron", "Fold", "Deliver"] as const;
 
+/** Movement only: the headline is visible in the server HTML, before JavaScript runs. */
 const wordIn = (i: number) => ({
-  initial: { opacity: 0, y: 40, filter: "blur(16px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  initial: { y: 14 },
+  animate: { y: 0 },
   transition: { duration: 1, ease: easeOut, delay: 0.15 + i * 0.12 },
 });
 
@@ -32,25 +33,12 @@ const rise = (delay: number) => ({
   transition: { duration: 0.8, ease: easeOut, delay },
 });
 
-/**
- * Home hero: a full-screen photograph that reacts to scroll velocity, a
- * headline that leans into the scroll, a ticker that speeds up and reverses
- * with it, and an offer card dangling from the header on a stretchy string (smaller on phones).
- */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const [wordIndex, setWordIndex] = useState(0);
 
-  const { scrollY } = useScroll();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 300 });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "9%"]);
-  const baseScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.2]);
-  const pulse = useTransform(velocity, [-2500, 0, 2500], [0.05, 0, 0.05]);
-  const bgScale = useTransform([baseScale, pulse], ([b, p]: number[]) => b + p);
-  const lean = useTransform(velocity, [-2500, 0, 2500], [7, 0, -7]);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   useEffect(() => {
@@ -65,34 +53,21 @@ export function Hero() {
       className="relative isolate min-h-[100svh] overflow-hidden bg-iwash-neutral text-white"
       aria-labelledby="hero-heading"
     >
-      {/* Photograph */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-x-0 -top-[12%] h-[124%]"
-        style={reduce ? undefined : { y: bgY, scale: bgScale }}
-      >
-        <Image
-          src="/pickup-van.jpg"
+      {/* Keep the collar clear of the offer and the copy at each breakpoint. */}
+      <picture className={styles.photo}>
+        <source media="(min-width: 1000px)" srcSet="/hero-desktop.webp" width={1586} height={992} />
+        <img
+          src="/hero-mobile.webp"
+          width={863}
+          height={1823}
           alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-[60%_55%]"
+          fetchPriority="high"
         />
-      </motion.div>
+      </picture>
 
-      {/* Scrims: dark on the left for the text, soft vignette top and bottom */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-r from-iwash-neutral/90 via-iwash-neutral/55 to-iwash-neutral/5 md:via-iwash-neutral/45 md:to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-iwash-neutral/45 via-transparent to-iwash-neutral/80"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-iwash-primary/30 blur-[120px]"
+        className="absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-iwash-primary/12 blur-[120px] min-[1000px]:bg-iwash-primary/20"
       />
 
       <HangingOffer />
@@ -100,7 +75,7 @@ export function Hero() {
       {/* Content */}
       <motion.div
         style={reduce ? undefined : { opacity: fade }}
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1680px] flex-col justify-center px-5 pb-36 pt-[calc(var(--header-h)+13rem)] sm:pt-[calc(var(--header-h)+16rem)] md:px-10 md:pb-44 md:pt-[calc(var(--header-h)+2.5rem)]"
+        className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1680px] flex-col justify-center px-5 pb-36 pt-[calc(var(--header-h)+13rem)] min-[560px]:pt-[calc(var(--header-h)+258px)] md:px-10 md:pb-44 min-[1000px]:pt-[calc(var(--header-h)+2.5rem)]"
       >
         <div className="max-w-[46rem]">
           <motion.p
@@ -114,25 +89,26 @@ export function Hero() {
             {site.offer.headline} in the app
           </motion.p>
 
-          <motion.h1
+          <h1
             id="hero-heading"
-            style={reduce ? undefined : { skewX: lean, transformOrigin: "0% 100%" }}
             className="display mt-6 text-[clamp(3rem,7.2vw,7.4rem)] leading-[0.92] text-white [text-shadow:0_6px_40px_rgba(2,20,40,0.45)]"
           >
             <span className="block">
-              {["Laundry,", "done."].map((w, i) => (
-                <motion.span key={w} {...wordIn(i)} className="mr-[0.22em] inline-block">
-                  {w}
-                </motion.span>
-              ))}
-            </span>
-            <motion.span
-              {...wordIn(2)}
-              className="fx-gradient-text block bg-linear-to-r from-[#7dd3fc] via-white to-[#38bdf8] bg-[length:200%_100%] bg-clip-text text-transparent [text-shadow:none]"
-            >
+              <motion.span {...wordIn(0)} className="inline-block">
+                Laundry,
+              </motion.span>{" "}
+              <motion.span {...wordIn(1)} className="inline-block">
+                done.
+              </motion.span>
+            </span>{" "}
+            {/* Static on purpose: gradient-clipped text flickers if it is moved or skewed while it paints. */}
+            <span className="block bg-linear-to-r from-[#7dd3fc] via-white to-[#38bdf8] bg-clip-text text-transparent [text-shadow:none]">
               Delivered.
-            </motion.span>
-          </motion.h1>
+            </span>{" "}
+            <span className="mt-5 block font-sans text-lg font-semibold leading-snug tracking-normal text-white md:text-2xl">
+              Laundry Pickup &amp; Delivery Across {site.region}
+            </span>
+          </h1>
 
           <motion.p
             {...rise(0.55)}
@@ -155,12 +131,12 @@ export function Hero() {
             </span>
           </motion.p>
 
-          <motion.p {...rise(0.65)} className="mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+          <motion.p {...rise(0.65)} className="mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg min-[1000px]:max-w-[min(36rem,48vw)]">
             Collected from your door anywhere in {site.region}, washed and finished with care, and brought
             back to you. Per-item prices, GST included.
           </motion.p>
 
-          <motion.div {...rise(0.78)} className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div {...rise(0.78)} className="mt-8 flex flex-wrap items-center gap-3 max-[441px]:[&>a]:px-[4.5vw]">
             <Link
               href="/prices"
               className="group inline-flex h-13 items-center gap-2 rounded-full bg-white px-7 text-sm font-bold text-iwash-neutral shadow-[0_18px_40px_-14px_rgba(0,0,0,0.6)] transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5 hover:bg-iwash-primary hover:text-white"

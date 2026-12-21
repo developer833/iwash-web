@@ -22,8 +22,9 @@ type Props = {
 };
 
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
+  // No opacity fade: text hidden until JavaScript runs delays the largest paint on phones.
+  initial: { y: 24 },
+  animate: { y: 0 },
   transition: { duration: 0.8, ease: easeOut, delay },
 });
 
@@ -80,13 +81,13 @@ export function AreaHero({ crumbs, eyebrow, title, placeChip, factChip, images, 
         {/* Photo collage */}
         <div className="relative mx-auto w-full max-w-xl md:max-w-none">
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, clipPath: "inset(8% 8% 8% 8% round 28px)" }}
-            animate={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 28px)" }}
+            initial={{ scale: 0.94, clipPath: "inset(8% 8% 8% 8% round 28px)" }}
+            animate={{ scale: 1, clipPath: "inset(0% 0% 0% 0% round 28px)" }}
             transition={{ duration: 1.1, ease: easeOut, delay: 0.2 }}
             style={{ y: mainY }}
             className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(2,132,199,0.55)] ring-1 ring-iwash-neutral/10"
           >
-            <AssetSlot photo={images.hero} fill sizes="(min-width: 768px) 45vw, 92vw" />
+            <AssetSlot photo={images.hero} fill preload sizes="(min-width: 768px) 45vw, 92vw" />
           </motion.div>
 
           <motion.div

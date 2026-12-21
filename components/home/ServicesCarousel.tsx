@@ -98,11 +98,11 @@ export function ServicesCarousel({ cards }: { cards: CarouselCard[] }) {
           <ul
             key={copy}
             className="flex shrink-0 gap-4 pr-4 md:gap-5 md:pr-5"
+            // The second copy only fills the loop: clickable, but not announced or tabbed to.
             aria-hidden={copy === 1 || undefined}
-            {...(copy === 1 ? { inert: true } : {})}
           >
             {cards.map((c) => (
-              <Card key={c.slug} card={c} />
+              <Card key={c.slug} card={c} clone={copy === 1} />
             ))}
           </ul>
         ))}
@@ -111,7 +111,9 @@ export function ServicesCarousel({ cards }: { cards: CarouselCard[] }) {
   );
 }
 
-function Card({ card }: { card: CarouselCard }) {
+function Card({ card, clone }: { card: CarouselCard; clone: boolean }) {
+  const detail = `/services/${card.slug}`;
+  const tabIndex = clone ? -1 : undefined;
   const isCall = card.href.startsWith("tel:");
   const cta = isCall ? "Call for a quote" : card.href === "/download" ? "Get the app" : "See prices";
   const linkClass = "mt-4 text-sm font-bold text-iwash-primary underline-offset-4 hover:underline";
@@ -120,6 +122,7 @@ function Card({ card }: { card: CarouselCard }) {
     <li className="group w-[17.5rem] shrink-0 md:w-[22rem]">
       <article className="flex h-full flex-col rounded-[2rem] bg-white p-3.5 ring-1 ring-iwash-neutral/10 transition-[transform,box-shadow] duration-500 ease-[var(--ease-brand)] hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(2,132,199,0.6)] md:p-4">
         <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-linear-to-br from-iwash-border via-white to-iwash-tertiary/60">
+          <Link href={detail} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-10" />
           {card.image ? (
             <Image
               src={card.image}
@@ -137,21 +140,27 @@ function Card({ card }: { card: CarouselCard }) {
 
         <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="font-display text-xl font-extrabold tracking-tight text-iwash-neutral md:text-2xl">{card.name}</h3>
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-iwash-border text-iwash-primary transition-colors duration-300 group-hover:bg-iwash-primary group-hover:text-white"
+            <h3 className="font-display text-xl font-extrabold tracking-tight text-iwash-neutral md:text-2xl">
+              <Link href={detail} tabIndex={tabIndex} className="underline-offset-4 hover:underline">
+                {card.name}
+              </Link>
+            </h3>
+            <Link
+              href={detail}
+              tabIndex={tabIndex}
+              aria-label={`${card.name}: view service details`}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-iwash-border text-iwash-primary transition-colors duration-300 group-hover:bg-iwash-primary group-hover:text-white"
             >
-              &rarr;
-            </span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-iwash-ink-soft">{card.text}</p>
           {isCall ? (
-            <a href={card.href} className={linkClass}>
+            <a href={card.href} tabIndex={tabIndex} className={linkClass}>
               {cta} &rarr;
             </a>
           ) : (
-            <Link href={card.href} className={linkClass}>
+            <Link href={card.href} tabIndex={tabIndex} className={linkClass}>
               {cta} &rarr;
             </Link>
           )}

@@ -21,7 +21,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-9 text-sm font-medium">
+          <ul className="flex items-center gap-5 text-sm font-medium lg:gap-9">
             {site.nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -36,7 +36,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <StoreBadges compact className="hidden md:flex" />
+          <StoreBadges compact className="hidden lg:flex" />
           <MobileNav />
         </div>
       </div>

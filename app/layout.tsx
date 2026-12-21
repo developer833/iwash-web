@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { site } from "@/lib/site";
+import { shareImages } from "@/lib/metadata";
+import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { Preloader } from "@/components/site/Preloader";
-import { WhatsAppButton } from "@/components/site/WhatsAppButton";
-import { CallButton } from "@/components/site/CallButton";
+import { FloatingContact } from "@/components/site/FloatingContact";
+import { Analytics } from "@/components/site/Analytics";
 import "./globals.css";
 
-const title = `${site.name} | Laundry & dry cleaning pickup all over ${site.region}`;
+const title = `${site.name} | Doorstep Laundry & Dry Cleaning in ${site.region}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,19 +28,13 @@ export const metadata: Metadata = {
     description: site.description,
     url: "/",
     locale: "en_IN",
-    images: [
-      {
-        url: "/hero-bg.webp",
-        width: 2103,
-        height: 748,
-        alt: "A customer relaxing at home while an iWash team member collects the laundry",
-      },
-    ],
+    images: [shareImages.default],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description: site.description,
+    images: [shareImages.default.url],
   },
 };
 
@@ -51,6 +46,7 @@ const structuredData = {
   legalName: site.legalName,
   url: site.url,
   description: site.description,
+  sameAs: [site.app.stores.android.href, site.app.stores.ios.href],
   image: `${site.url}/wash.webp`,
   logo: `${site.url}${site.logo.src}`,
   telephone: "+91-95445-00084",
@@ -90,10 +86,10 @@ const structuredData = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en-IN" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <Preloader />
         <SmoothScroll />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -101,13 +97,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <MotionProvider>
+          <AnnouncementBar />
           <Header />
           <main id="main" className="flex-1">
             {children}
           </main>
           <Footer />
-          <CallButton />
-          <WhatsAppButton />
+          <FloatingContact />
         </MotionProvider>
         <Script id="gtm-init">
           {`window.dataLayer = window.dataLayer || [];

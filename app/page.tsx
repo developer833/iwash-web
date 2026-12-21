@@ -7,14 +7,15 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { OfferBand } from "@/components/home/OfferBand";
 import { BehindTheScenes } from "@/components/home/BehindTheScenes";
 import { WhoItsFor } from "@/components/home/WhoItsFor";
+import { Testimonials } from "@/components/testimonials/Testimonials";
 import { Areas } from "@/components/home/Areas";
 import { Faq } from "@/components/home/Faq";
 import { AppDownloadSection } from "@/components/home/AppDownloadSection";
 
 /**
  * One job per section, in the order a visitor's questions arise: what is
- * it, can I trust it, what will it cost, what do you do, how does it work,
- * what do I get for trying it, who is behind it, is it for me, does it
+ * it, can I trust it, what do you do, what will it cost, how does it work,
+ * what do others say, what do I get for trying it, who is behind it, is it for me, does it
  * reach me, anything else, and finally the download.
  */
 export default async function Home() {
@@ -24,9 +25,10 @@ export default async function Home() {
     <>
       <Hero />
       <TrustStrip />
-      <HomeEstimator priceList={priceList} />
       <Services />
+      <HomeEstimator priceList={priceList} />
       <HowItWorks />
+      <Testimonials />
       <OfferBand />
       <BehindTheScenes />
       <WhoItsFor />

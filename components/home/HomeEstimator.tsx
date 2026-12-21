@@ -1,9 +1,10 @@
 import type { PriceList } from "@/lib/pricing";
 import { site } from "@/lib/site";
+import { formatRupees } from "@/lib/format";
 import { PriceEstimator } from "@/components/prices/PriceEstimator";
 import { Reveal } from "@/components/motion/Reveal";
 
-/** The price estimator on the home page, so cost is answered before anything else. Omitted if prices are unavailable. */
+/** The price estimator on the home page, shown after the services. Omitted if prices are unavailable. */
 export function HomeEstimator({ priceList }: { priceList: PriceList | null }) {
   if (!priceList) return null;
 
@@ -36,6 +37,16 @@ export function HomeEstimator({ priceList }: { priceList: PriceList | null }) {
         <Reveal delay={0.1} className="mt-10 md:mt-14">
           <PriceEstimator list={priceList} bookingHref={site.app.href} bookingLabel={site.app.label} />
         </Reveal>
+
+        {priceList.delivery.length ? (
+          <ul aria-label="Delivery options" className="mt-8 flex flex-wrap gap-3 text-sm font-bold text-iwash-neutral">
+            {priceList.delivery.map((d) => (
+              <li key={d.name} className="rounded-full bg-white px-5 py-2.5 ring-1 ring-iwash-border">
+                {d.name}: {d.price === 0 ? "Free" : formatRupees(d.price)}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </section>
   );

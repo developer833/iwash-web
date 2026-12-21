@@ -45,6 +45,9 @@ export const locations: Record<string, LocationContent> = {
       "Infopark",
       "Cochin Special Economic Zone",
       "Kakkanad Civil Station",
+      "Seaport-Airport Road",
+      "Kusumagiri",
+      "Navodaya Junction",
       "Thrikkakara",
       "Vazhakkala",
       "Padamugal",
@@ -126,6 +129,7 @@ export const locations: Record<string, LocationContent> = {
       "Thrikkakara",
       "Vazhakkala",
       "Kangarappady",
+      "Padamugal",
     ],
     experience: {
       heading: "A laundry facility on the Infopark side of Kochi",
@@ -191,11 +195,14 @@ export const locations: Record<string, LocationContent> = {
       "Edappally",
       "Kaloor",
       "Kadavanthra",
+      "Vyttila",
+      "Panampilly Nagar",
       "Vennala",
       "Thammanam",
       "Chakkaraparambu",
       "Ponekkara",
       "Elamakkara",
+      "Padivattom",
     ],
     experience: {
       heading: "Washed and finished in our own facility",
@@ -259,6 +266,8 @@ export const locations: Record<string, LocationContent> = {
     localities: [
       "Aluva Town",
       "Aluva Bus Stand",
+      "Aluva Metro Station",
+      "Aluva Manappuram",
       "Edathala",
       "Choornikkara",
       "Kombara",
@@ -266,6 +275,7 @@ export const locations: Record<string, LocationContent> = {
       "Kadungalloor",
       "Chunangamvely",
       "Thaikkattukara",
+      "Eloor",
     ],
     experience: {
       heading: "Your laundry is cleaned at our own facility",
@@ -333,6 +343,7 @@ export const locations: Record<string, LocationContent> = {
       "Mavelipuram",
       "Edachira",
       "Thengode",
+      "Kunnathunad",
       "Kakkanad",
     ],
     experience: {

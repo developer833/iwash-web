@@ -19,7 +19,7 @@ const cards: {
   {
     title: "Busy professionals",
     text: "Shirts, trousers and sarees pressed and returned ready to wear. Book around your shift.",
-    tags: ["Steam pressed", "Shift-friendly slots", "Next-day return"],
+    tags: ["Steam pressed", "Shift-friendly slots", "2-day return"],
     tone: "sky",
     icon: (
       <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true" {...s}>
@@ -84,7 +84,7 @@ const toneStyles: Record<Tone, { card: string; icon: string; text: string; tag: 
     num: "text-iwash-primary/10",
   },
   dark: {
-    card: "bg-iwash-neutral text-white sm:col-span-2",
+    card: "bg-iwash-neutral text-white",
     icon: "bg-white/10 text-iwash-tertiary ring-1 ring-white/20",
     text: "text-white/75",
     tag: "bg-white/10 text-iwash-tertiary ring-1 ring-white/15",
@@ -145,7 +145,7 @@ export function WhoItsFor() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-linear-to-r from-iwash-neutral via-iwash-neutral/85 to-iwash-neutral/30"
+                        className="absolute inset-0 bg-linear-to-r from-iwash-neutral via-iwash-neutral/90 to-iwash-neutral/60"
                       />
                     </>
                   ) : (

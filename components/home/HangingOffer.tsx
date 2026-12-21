@@ -20,7 +20,8 @@ const HOUSE = "polygon(50% 0%, 100% 25%, 100% 100%, 0% 100%, 0% 25%)";
  * lives in lib/hangingCard.ts; this component only draws it, straight to the
  * DOM from a rAF loop so React never re-renders while it moves.
  */
-export function HangingOffer() {
+/** `compact` shrinks it on phones so it does not cover headings on inner pages. */
+export function HangingOffer({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const boxRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -44,13 +45,6 @@ export function HangingOffer() {
 
     let raf = 0;
     let last = performance.now();
-    let visible = true;
-
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      last = performance.now();
-    });
-    io.observe(box);
 
     const draw = () => {
       const n = sim.peak;
@@ -75,7 +69,8 @@ export function HangingOffer() {
 
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      if (!visible || box.offsetParent === null) {
+      // The box has no height; the card hangs up to ~300px below it. Pause only once all of it has scrolled away.
+      if (box.offsetParent === null || box.getBoundingClientRect().top < -(H + 120)) {
         last = now;
         return;
       }
@@ -91,7 +86,6 @@ export function HangingOffer() {
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      io.disconnect();
     };
   }, []);
 
@@ -154,7 +148,11 @@ export function HangingOffer() {
   return (
     <div
       ref={boxRef}
-      className="pointer-events-none absolute right-[1%] top-[calc(var(--header-h)-2px)] z-30 h-0 origin-top-right scale-[0.58] sm:scale-[0.75] md:scale-100 lg:right-[6%] xl:right-[11%]"
+      className={`pointer-events-none absolute top-[calc(var(--header-h)-2px)] z-30 h-0 origin-top-right lg:right-[6%] xl:right-[11%] ${
+        compact
+          ? "right-[1%] scale-[0.38] sm:scale-[0.75] md:scale-100"
+          : "-right-[2%] scale-[0.44] min-[376px]:scale-[0.52] min-[560px]:right-[4%] min-[560px]:scale-[0.73]"
+      }`}
       style={{ width: BOX }}
     >
       {/* String */}

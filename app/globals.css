@@ -6,6 +6,7 @@
 @import "@fontsource/plus-jakarta-sans/700.css";
 @import "@fontsource/plus-jakarta-sans/800.css";
 @import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/bungee/400.css";
 @import "lenis/dist/lenis.css";
 
 @theme inline {
@@ -23,6 +24,7 @@
   --color-iwash-ink-soft: #475569;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-bungee: "Bungee", "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
@@ -31,15 +33,10 @@
 :root {
   --background: #faf8ff;
   --foreground: #0f172a;
-  --header-h: 4.5rem;
+  /* Announcement bar, then the header. --header-h is the total, so pages that clear the header clear both. */
+  --bar-h: 2.25rem;
+  --header-h: calc(4.5rem + var(--bar-h));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Delay before the hero animates in: after the preloader on a first visit. */
-  --intro-delay: 2.15s;
-}
-
-/* Set by an inline script before first paint when the preloader has already played this session. */
-html[data-seen] {
-  --intro-delay: 0.15s;
 }
 
 body {
@@ -115,75 +112,6 @@ body {
   text-wrap: pretty;
 }
 
-/* ---------- Preloader ----------
-   Pure CSS so it can never trap the page: it plays once per session and
-   removes itself even if JavaScript fails to load. */
-
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  background: var(--color-iwash-neutral);
-  animation: preloader-out 0.95s var(--ease) 1.75s forwards;
-}
-
-html[data-seen] .preloader {
-  display: none;
-}
-
-.preloader-logo {
-  width: min(52vw, 300px);
-  height: auto;
-  overflow: visible;
-  animation: preloader-logo-out 0.6s var(--ease) 1.55s forwards;
-}
-
-.preloader-stroke {
-  fill: none;
-  stroke: #fff;
-  stroke-linecap: butt;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: preloader-draw 0.62s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-.preloader-stroke-1 {
-  animation-delay: 0.2s;
-}
-
-.preloader-stroke-2 {
-  animation-delay: 0.72s;
-}
-
-@keyframes preloader-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes preloader-logo-out {
-  to {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.97);
-  }
-}
-
-@keyframes preloader-out {
-  0% {
-    clip-path: inset(0 0 0 0);
-  }
-  99% {
-    clip-path: inset(0 0 100% 0);
-    visibility: visible;
-  }
-  100% {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
-}
-
 /* ---------- Asset slot placeholder (only shown if a photo is missing) ---------- */
 
 .asset-slot {
@@ -204,17 +132,9 @@ html[data-seen] .preloader {
   transform: translate(-50%, -50%);
 }
 
-/* ---------- Reduced motion: no preloader, no pinned stages ---------- */
+/* ---------- Reduced motion: no pinned stages ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --intro-delay: 0s;
-  }
-
-  .preloader {
-    display: none;
-  }
-
   .motion-reset,
   .motion-reset * {
     animation: none !important;
@@ -376,10 +296,6 @@ html[data-seen] .preloader {
     animation: chip-bob 4.5s ease-in-out infinite alternate;
   }
 
-  .fx-gradient-text {
-    animation: fx-pan 6s ease-in-out infinite alternate;
-  }
-
   .fx-ping {
     animation: fx-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
@@ -431,12 +347,6 @@ html[data-seen] .preloader {
   }
 }
 
-@keyframes fx-pan {
-  to {
-    background-position: 100% 0;
-  }
-}
-
 @keyframes fx-ping {
   75%,
   100% {
@@ -449,5 +359,192 @@ html[data-seen] .preloader {
   60%,
   100% {
     transform: translateX(100%);
+  }
+}
+
+/* ---------- Service pages: illustrations and hero curtain ---------- */
+
+.svc-curtain {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc-curtain {
+    display: block;
+    animation: svc-curtain 1.1s var(--ease) 0.2s forwards;
+  }
+
+  .svc-spin {
+    transform-origin: 100px 114px;
+    animation: fx-spin 6s linear infinite;
+  }
+
+  .svc-glide {
+    animation: svc-glide 3.2s ease-in-out infinite alternate;
+  }
+
+  .svc-steam {
+    animation: svc-steam 2.4s ease-out infinite;
+  }
+
+  .svc-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: svc-sway 3s ease-in-out infinite alternate;
+  }
+
+  .svc-late {
+    animation-delay: -1.4s;
+  }
+
+  .svc-draw {
+    stroke-dasharray: 140;
+    animation: svc-draw 4s ease-in-out infinite alternate;
+  }
+
+  .svc-wave {
+    animation: svc-bob 2.6s ease-in-out infinite alternate;
+  }
+
+  .svc-bob {
+    animation: svc-bob 0.9s ease-in-out infinite alternate;
+  }
+
+  .svc-road {
+    animation: svc-road 0.8s linear infinite;
+  }
+
+  .svc-drop {
+    animation: svc-drop 2.8s var(--ease) infinite alternate;
+  }
+
+  .svc-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fx-pulse 1.4s ease-in-out infinite alternate;
+  }
+
+  .svc-tilt {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    animation: svc-tilt 2.8s ease-in-out infinite alternate;
+  }
+
+  .svc-part-l {
+    animation: svc-part-l 3.6s ease-in-out infinite alternate;
+  }
+
+  .svc-part-r {
+    animation: svc-part-r 3.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes svc-curtain {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes svc-glide {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(16px);
+  }
+}
+
+@keyframes svc-steam {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+
+@keyframes svc-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes svc-draw {
+  from {
+    stroke-dashoffset: 140;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes svc-bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes svc-road {
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+
+@keyframes svc-drop {
+  from {
+    transform: translateY(-16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes svc-tilt {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes svc-part-l {
+  to {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes svc-part-r {
+  to {
+    transform: translateX(14px);
+  }
+}
+
+/* A gentle fade-up as a section scrolls into view. Pure CSS: content is visible without it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .soft-in {
+      animation: soft-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

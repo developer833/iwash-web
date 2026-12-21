@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { StoreBadges } from "@/components/ui/StoreBadges";
+import { WhatsAppIcon, whatsappHref } from "@/components/site/WhatsAppButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 
@@ -10,6 +11,7 @@ const label = "text-xs font-semibold uppercase tracking-[0.14em] text-iwash-tert
 export function AppDownloadSection({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
   const { phone, phoneHref, email } = site.contact;
   const Heading = headingLevel;
+  const enquiry = whatsappHref("Hi iWash, I have an enquiry about the app.");
 
   return (
     <section
@@ -18,9 +20,28 @@ export function AppDownloadSection({ headingLevel = "h2" }: { headingLevel?: "h1
       aria-labelledby="download-heading"
     >
       <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-        <Heading id="download-heading" className="display display-xl">
-          <SplitText text="Get iWash on your phone." stagger={0.07} />
-        </Heading>
+        <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
+          <Heading id="download-heading" className="display display-xl">
+            <SplitText text="Get iWash on your phone." stagger={0.07} />
+          </Heading>
+
+          {headingLevel === "h1" ? (
+            <div className="hidden shrink-0 flex-col items-end gap-3 pb-3 lg:flex">
+              <StoreBadges className="justify-end" />
+              {enquiry ? (
+                <a
+                  href={enquiry}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-white px-5 text-base font-semibold text-iwash-neutral transition-transform hover:-translate-y-0.5"
+                >
+                  <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                  WhatsApp for enquiries
+                </a>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
 
         <Reveal delay={0.25} className="mt-12 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-10">
           <div>

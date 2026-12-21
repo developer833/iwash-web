@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
 import { getPriceList } from "@/lib/pricing";
+import Link from "next/link";
 import { formatRupees } from "@/lib/format";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 import { PriceCatalogue } from "@/components/prices/PriceCatalogue";
 import { PriceEstimator } from "@/components/prices/PriceEstimator";
 import { ButtonLink } from "@/components/ui/Button";
-import { Reveal } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = {
-  title: "Laundry prices in Kerala",
+export const metadata: Metadata = pageMetadata({
+  title: "Laundry Prices in Kochi: Wash & Iron Rates",
   description:
-    "Current iWash price list for wash and fold and ironing across Kerala. Prices are per item and include GST.",
-  alternates: { canonical: "/prices" },
-};
+    "Current laundry rates in Kochi: wash and fold and ironing charges per item with GST, carpets per kg, and delivery options. Live iWash price list.",
+  path: "/prices",
+});
+
+const priceFaqs = [
+  { q: "Is laundry charged per kg or per item?", a: "Per item. A few bulky items, such as carpets and curtains, are charged per kilogram." },
+  { q: "Do prices include GST?", a: "Yes. Every price on the list includes GST." },
+  { q: "What are the ironing charges?", a: "Each garment has its own ironing rate, shown beside its wash and fold rate in the price list above." },
+  { q: "What does dry cleaning cost?", a: "Dry cleaning is priced by quotation. Call us with the garments before you book." },
+  { q: "Is delivery free?", a: site.delivery.summary },
+];
 
 const link = "font-semibold text-iwash-primary underline-offset-4 hover:underline";
 const rows = "mt-5 divide-y divide-iwash-border border-y border-iwash-border";
@@ -26,10 +35,10 @@ export default async function PricesPage() {
       {/* Introduction */}
       <section aria-labelledby="prices-heading" className="mx-auto max-w-[1680px] px-5 pb-12 pt-[calc(var(--header-h)+3rem)] md:px-10 md:pb-16 md:pt-[calc(var(--header-h)+5rem)]">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-end md:gap-16">
-          <Reveal>
-            <p className="eyebrow mb-5">Pricing</p>
+          <div>
+            <p className="eyebrow mb-5">Fresh clothes. Clear prices.</p>
             <h1 id="prices-heading" className="display display-lg text-iwash-neutral">
-              Fresh clothes. Clear prices.
+              Laundry prices in Kochi
             </h1>
             <p className="lede mt-6 max-w-xl">
               Every item is priced on its own, and every price includes GST. Find what you are sending, compare
@@ -45,9 +54,9 @@ export default async function PricesPage() {
                 </ButtonLink>
               ) : null}
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1}>
+          <div>
             <dl className="divide-y divide-iwash-neutral/15 border-y border-iwash-neutral/15">
               <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
                 <dt className="text-sm font-semibold text-iwash-neutral">GST included</dt>
@@ -78,7 +87,7 @@ export default async function PricesPage() {
                 </dd>
               </div>
             </dl>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -153,7 +162,7 @@ export default async function PricesPage() {
         </>
       ) : (
         <div className="mx-auto max-w-[1680px] px-5 pb-24 md:px-10">
-          <div className="max-w-xl rounded-[4px] bg-white p-8 ring-1 ring-iwash-border">
+          <div className="max-w-xl rounded-sm bg-white p-8 ring-1 ring-iwash-border">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-iwash-neutral">
               Ask us for the current price list
             </h2>
@@ -171,6 +180,25 @@ export default async function PricesPage() {
           </div>
         </div>
       )}
+
+      <section aria-labelledby="price-how" className="mx-auto max-w-[1680px] px-5 py-20 md:px-10">
+        <h2 id="price-how" className="display display-sm text-iwash-neutral">
+          How laundry pricing works
+        </h2>
+        <dl className="mt-8 grid gap-8 md:grid-cols-2">
+          {priceFaqs.map((f) => (
+            <div key={f.q}>
+              <dt className="text-lg font-bold text-iwash-neutral">{f.q}</dt>
+              <dd className="mt-2 leading-relaxed text-iwash-ink-soft">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/laundry-service-kochi" className={link}>Laundry pickup in Kochi</Link>
+          <Link href="/blog/per-item-vs-per-kg-laundry-pricing" className={link}>Per-item vs per-kg pricing</Link>
+          <Link href="/services/dry-cleaning" className={link}>Dry cleaning quotes</Link>
+        </p>
+      </section>
 
       {/* Closing booking call to action */}
       <section aria-labelledby="prices-cta" className="bg-iwash-neutral py-20 text-white md:py-28">

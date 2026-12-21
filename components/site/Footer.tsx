@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { servicePages } from "@/lib/servicePages";
 import { site, type HoursRow } from "@/lib/site";
 import { Year } from "@/components/site/Year";
 import { whatsappHref } from "@/components/site/WhatsAppButton";
@@ -57,9 +58,9 @@ export function Footer() {
         <nav aria-label="Services">
           <h2 className={heading}>Services</h2>
           <ul className="mt-4 space-y-2.5">
-            {site.services.map((s) => (
-              <li key={s.id}>
-                <Link href="/#services" className={item}>
+            {servicePages.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className={item}>
                   {s.name}
                 </Link>
               </li>
