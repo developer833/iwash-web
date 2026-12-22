@@ -112,6 +112,7 @@ gtag('js', new Date());
 window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
         </Script>
         <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-5BWKMZM9" />
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-TFWC2HN5" />
       </body>
     </html>
   );
