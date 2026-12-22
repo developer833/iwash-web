@@ -73,7 +73,9 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
     const step = item.perKg ? 0.5 : 1;
     const now = qty[k] ?? 0;
     const next = Math.min(item.perKg ? 100 : 200, Math.max(0, round2(now + delta * step)));
-    if (now === 0 && next > 0) track("price_estimator_add", { item: item.name });
+    if (now === 0 && next > 0) {
+      track("price_estimator_add", { item: item.name, button_id: "add_item", button_location: "price_estimator" });
+    }
     setQty((prev) => {
       const copy = { ...prev };
       if (next === 0) delete copy[k];
@@ -88,7 +90,7 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
     }`;
 
   return (
-    <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-8">
+    <div data-click-location="price_estimator" className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-8">
       <div className="rounded-[2rem] bg-white p-5 shadow-[0_40px_90px_-50px_rgba(2,132,199,0.55)] ring-1 ring-iwash-neutral/10 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -101,6 +103,7 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
                 <button
                   key={s.id}
                   type="button"
+                  data-click-id={`estimate_${s.id}`}
                   role="radio"
                   aria-checked={service === s.id}
                   onClick={() => setService(s.id)}
@@ -131,13 +134,13 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
 
         {!q ? (
           <div role="tablist" aria-label="Item groups" className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-            <button type="button" role="tab" aria-selected={tab === "popular"} onClick={() => setTab("popular")} className={chip(tab === "popular")}>
+            <button type="button" data-click-id="estimate_popular_items" role="tab" aria-selected={tab === "popular"} onClick={() => setTab("popular")} className={chip(tab === "popular")}>
               Popular
             </button>
             {list.categories
               .filter((c) => c.items.some((i) => i.prices.length > 0))
               .map((c) => (
-                <button key={c.id} type="button" role="tab" aria-selected={tab === c.id} onClick={() => setTab(c.id)} className={chip(tab === c.id)}>
+                <button key={c.id} type="button" data-click-id={`estimate_category_${c.id}`} role="tab" aria-selected={tab === c.id} onClick={() => setTab(c.id)} className={chip(tab === c.id)}>
                   {c.name}
                 </button>
               ))}
@@ -176,14 +179,14 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
                   </button>
                 ) : (
                   <div className="inline-flex h-11 items-center rounded-full bg-iwash-primary p-1 text-white">
-                    <button type="button" onClick={() => change(item, -1)} aria-label={`Remove one ${item.name}`} className="flex h-9 w-9 items-center justify-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
+                    <button type="button" data-click-id="decrease_item_quantity" onClick={() => change(item, -1)} aria-label={`Remove one ${item.name}`} className="flex h-9 w-9 items-center justify-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
                       &minus;
                     </button>
                     <span className="min-w-12 text-center font-display text-base font-extrabold tabular-nums" aria-live="polite">
                       {n}
                       {item.perKg ? " kg" : ""}
                     </span>
-                    <button type="button" onClick={() => change(item, 1)} aria-label={`Add one more ${item.name}`} className="flex h-9 w-9 items-center justify-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
+                    <button type="button" data-click-id="increase_item_quantity" onClick={() => change(item, 1)} aria-label={`Add one more ${item.name}`} className="flex h-9 w-9 items-center justify-center rounded-full text-xl font-bold hover:bg-white/20 active:scale-90">
                       +
                     </button>
                   </div>
@@ -230,7 +233,7 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
               <span className="mr-2 rounded-full bg-white px-2 py-0.5 text-xs font-extrabold text-iwash-primary">{site.offer.badge}</span>
               New customers: about <strong>{formatRupees(round2(total / 2))}</strong> on a first order in the app.
             </p>
-            <button type="button" onClick={() => setQty({})} className="mt-3 text-sm font-semibold text-[#7dd3fc] underline-offset-4 hover:underline">
+            <button type="button" data-click-id="clear_estimate" onClick={() => setQty({})} className="mt-3 text-sm font-semibold text-[#7dd3fc] underline-offset-4 hover:underline">
               Clear
             </button>
           </>

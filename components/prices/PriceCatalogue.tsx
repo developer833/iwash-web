@@ -71,7 +71,7 @@ export function PriceCatalogue({ list }: { list: PriceList }) {
       : `${shownCount} ${shownCount === 1 ? "item" : "items"} in ${activeName}`;
 
   return (
-    <div>
+    <div data-click-location="price_catalogue">
       {/* Controls stay in reach while the list scrolls */}
       <div
         ref={topRef}
@@ -111,6 +111,7 @@ export function PriceCatalogue({ list }: { list: PriceList }) {
             {query ? (
               <button
                 type="button"
+                data-click-id="clear_price_search"
                 onClick={() => {
                   setQuery("");
                   searchRef.current?.focus();
@@ -132,6 +133,7 @@ export function PriceCatalogue({ list }: { list: PriceList }) {
           >
             <button
               type="button"
+              data-click-id="filter_all_items"
               aria-pressed={category === "all"}
               onClick={() => chooseCategory("all")}
               className={`${chipBase} ${category === "all" ? chipOn : chipOff}`}
@@ -145,6 +147,7 @@ export function PriceCatalogue({ list }: { list: PriceList }) {
                 <button
                   key={c.id}
                   type="button"
+                  data-click-id={`filter_category_${c.id}`}
                   aria-pressed={on}
                   onClick={() => chooseCategory(c.id)}
                   className={`${chipBase} ${on ? chipOn : chipOff} ${none && !on ? "opacity-45" : ""}`}
@@ -164,7 +167,7 @@ export function PriceCatalogue({ list }: { list: PriceList }) {
       <div className="mt-6 flex min-h-8 flex-wrap items-center justify-between gap-x-6 gap-y-2" aria-live="polite">
         <p className="text-sm text-iwash-ink-soft">{summary}</p>
         {filtered ? (
-          <button type="button" onClick={clearAll} className={textButton}>
+          <button type="button" data-click-id="clear_price_filters" onClick={clearAll} className={textButton}>
             Clear filters
           </button>
         ) : null}
@@ -186,6 +189,7 @@ export function PriceCatalogue({ list }: { list: PriceList }) {
             {searching ? (
               <button
                 type="button"
+                data-click-id="clear_empty_price_search"
                 onClick={() => {
                   setQuery("");
                   searchRef.current?.focus();
@@ -196,12 +200,12 @@ export function PriceCatalogue({ list }: { list: PriceList }) {
               </button>
             ) : null}
             {searching && category !== "all" && matchesElsewhere > 0 ? (
-              <button type="button" onClick={() => setCategory("all")} className={textButton}>
+              <button type="button" data-click-id="search_all_price_categories" onClick={() => setCategory("all")} className={textButton}>
                 Show {matchesElsewhere} {matchesElsewhere === 1 ? "match" : "matches"} in other categories
               </button>
             ) : null}
             {category !== "all" ? (
-              <button type="button" onClick={() => chooseCategory("all")} className={textButton}>
+              <button type="button" data-click-id="show_all_price_categories" onClick={() => chooseCategory("all")} className={textButton}>
                 Show all categories
               </button>
             ) : null}

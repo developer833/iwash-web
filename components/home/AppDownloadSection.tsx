@@ -26,7 +26,7 @@ export function AppDownloadSection({ headingLevel = "h2" }: { headingLevel?: "h1
           </Heading>
 
           {headingLevel === "h1" ? (
-            <div className="hidden shrink-0 flex-col items-end gap-3 pb-3 lg:flex">
+            <div data-click-location="download_hero" className="hidden shrink-0 flex-col items-end gap-3 pb-3 lg:flex">
               <StoreBadges className="justify-end" />
               {enquiry ? (
                 <a

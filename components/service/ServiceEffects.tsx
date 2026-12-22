@@ -54,6 +54,7 @@ export function ServiceDock({ name }: { name: string }) {
   return (
     <div
       inert={!show}
+      data-click-location="service_dock"
       className={`fixed bottom-4 left-3 z-40 flex items-center gap-1 rounded-full bg-iwash-neutral/95 p-1.5 text-white shadow-2xl backdrop-blur transition-[opacity,transform] duration-500 md:bottom-6 md:left-1/2 md:-translate-x-1/2 ${
         show ? "translate-y-0 opacity-100" : "translate-y-24 opacity-0"
       }`}

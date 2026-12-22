@@ -8,7 +8,7 @@ import { MobileNav } from "@/components/site/MobileNav";
 export function Header() {
   return (
     <HeaderFrame>
-      <div className="relative mx-auto flex h-full max-w-[1680px] items-center justify-between px-5 md:px-10">
+      <div data-click-location="header" className="relative mx-auto flex h-full max-w-[1680px] items-center justify-between px-5 md:px-10">
         <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
           <Image
             src={site.logo.src}

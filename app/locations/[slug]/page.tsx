@@ -288,9 +288,9 @@ export default async function AreaPage({ params }: PageProps<"/locations/[slug]"
         <section aria-labelledby="area-faq" className={`${shell} grid gap-8 md:grid-cols-[1fr_1.6fr] md:gap-14 soft-in`}>
           <h2 id="area-faq" className={h2}>Laundry {extra.near}: common questions</h2>
           <div className="divide-y divide-iwash-border border-y border-iwash-border">
-            {faqs.map((f) => (
+            {faqs.map((f, i) => (
               <details key={f.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold tracking-tight text-iwash-neutral [&::-webkit-details-marker]:hidden">
+                <summary data-click-id={`faq_${i + 1}`} className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold tracking-tight text-iwash-neutral [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-iwash-border text-iwash-primary transition-transform group-open:rotate-45">+</span>
                 </summary>

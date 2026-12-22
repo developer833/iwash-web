@@ -563,7 +563,7 @@ export default async function LaundryServiceKochiPage() {
           <div className="space-y-3">
             {faqKeys.map((k, i) => (
               <details key={k} open={i === 0} className="group rounded-3xl bg-iwash-surface p-6 ring-1 ring-iwash-border">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                <summary data-click-id={`faq_${k}`} className="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
                   <h3 className="text-lg font-bold tracking-tight text-iwash-neutral">{qa[k].q}</h3>
                   <span aria-hidden="true" className="text-2xl text-iwash-primary transition-transform group-open:rotate-45">
                     +

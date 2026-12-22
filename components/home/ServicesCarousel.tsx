@@ -77,6 +77,7 @@ export function ServicesCarousel({ cards }: { cards: CarouselCard[] }) {
   return (
     <div
       className="relative"
+      data-click-location="services_carousel"
       onMouseEnter={pause}
       onMouseLeave={resume}
       onFocus={pause}
@@ -84,12 +85,12 @@ export function ServicesCarousel({ cards }: { cards: CarouselCard[] }) {
       onTouchStart={pause}
       onTouchEnd={() => window.setTimeout(resume, 1800)}
     >
-      <button type="button" onClick={() => page(-1)} aria-label="Previous services" className={`${arrow} left-1`}>
+      <button type="button" data-click-id="previous_service" onClick={() => page(-1)} aria-label="Previous services" className={`${arrow} left-1`}>
         <span aria-hidden="true" className="rotate-180">
           &rarr;
         </span>
       </button>
-      <button type="button" onClick={() => page(1)} aria-label="Next services" className={`${arrow} right-1`}>
+      <button type="button" data-click-id="next_service" onClick={() => page(1)} aria-label="Next services" className={`${arrow} right-1`}>
         <span aria-hidden="true">&rarr;</span>
       </button>
 
@@ -118,7 +119,7 @@ function Card({ card, clone }: { card: CarouselCard; clone: boolean }) {
   const linkClass = "mt-4 text-sm font-bold text-iwash-primary underline-offset-4 hover:underline";
 
   return (
-    <li className="group w-[17.5rem] shrink-0 md:w-[22rem]">
+    <li data-click-location={`service_card_${card.slug}`} className="group w-[17.5rem] shrink-0 md:w-[22rem]">
       <article className="flex h-full flex-col rounded-[2rem] bg-white p-3.5 ring-1 ring-iwash-neutral/10 transition-[transform,box-shadow] duration-500 ease-[var(--ease-brand)] hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(2,132,199,0.6)] md:p-4">
         <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-linear-to-br from-iwash-border via-white to-iwash-tertiary/60">
           <Link href={detail} tabIndex={-1} aria-hidden="true" className="absolute inset-0 z-10" />

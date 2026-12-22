@@ -93,9 +93,9 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
             Questions, answered
           </h2>
           <div className="space-y-3">
-            {page.faqs.map((faq) => (
+            {page.faqs.map((faq, i) => (
               <details key={faq.q} className="group rounded-3xl bg-white p-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold tracking-tight text-iwash-neutral [&::-webkit-details-marker]:hidden">
+                <summary data-click-id={`faq_${i + 1}`} className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold tracking-tight text-iwash-neutral [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <span aria-hidden="true" className="text-2xl text-[var(--accent)] transition-transform group-open:rotate-45">
                     +

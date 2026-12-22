@@ -20,9 +20,10 @@ export function MobileNav() {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div data-click-location="mobile_menu" className="md:hidden">
       <button
         type="button"
+        data-click-id={open ? "close_menu" : "open_menu"}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}

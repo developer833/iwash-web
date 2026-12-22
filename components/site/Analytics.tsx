@@ -2,32 +2,110 @@
 
 import { useEffect } from "react";
 
-/** Sends an event to the Google Tag Manager data layer already on the site. */
-export function track(event: string, params: Record<string, string> = {}) {
-  const w = window as unknown as { dataLayer?: unknown[] };
-  (w.dataLayer ??= []).push({ event, ...params });
+type EventParams = Record<string, string>;
+
+/** The Google tag in the site's GTM container processes these event commands. */
+export function track(event: string, params: EventParams = {}) {
+  const analytics = window as Window & {
+    gtag?: (command: "event", name: string, params: EventParams) => void;
+  };
+  analytics.gtag?.("event", event, { ...params, click_page: window.location.pathname });
 }
 
-function eventFor(href: string): [string, Record<string, string>] | null {
-  // A store click is interest, not an install; installs and bookings happen outside the website.
-  if (href.startsWith("https://play.google.com/")) return ["app_store_click", { platform: "android" }];
-  if (href.startsWith("https://apps.apple.com/")) return ["app_store_click", { platform: "ios" }];
-  if (href.startsWith("https://wa.me/")) return ["whatsapp_click", {}];
-  if (href.startsWith("tel:")) return ["phone_click", {}];
-  if (href === "/download") return ["booking_cta_click", {}];
+type Click = { event: string; buttonId: string; params?: EventParams };
+
+const pages: Record<string, string> = {
+  "/prices": "view_prices",
+  "/contact": "view_contact",
+  "/locations": "view_locations",
+  "/testimonials": "view_testimonials",
+  "/laundry-service-kochi": "view_kochi_laundry",
+  "/blog": "view_guides",
+};
+
+const sections: Record<string, string> = {
+  "#estimate": "get_price_estimate",
+  "#prices": "view_service_prices",
+  "#services": "view_services",
+  "#how-it-works": "view_how_it_works",
+  "#faq": "view_faq",
+};
+
+function linkClick(link: HTMLAnchorElement): Click | null {
+  const { protocol, hostname, origin, pathname, hash } = link;
+  if (protocol === "tel:") return { event: "phone_click", buttonId: "call" };
+  if (protocol === "mailto:") return { event: "email_click", buttonId: "email" };
+
+  if (protocol === "https:") {
+    if (hostname === "play.google.com") {
+      return { event: "google_play_click", buttonId: "google_play", params: { platform: "android" } };
+    }
+    if (hostname === "apps.apple.com") {
+      return { event: "app_store_click", buttonId: "app_store", params: { platform: "ios" } };
+    }
+    if (hostname === "wa.me" || hostname === "api.whatsapp.com") {
+      return { event: "whatsapp_click", buttonId: "whatsapp" };
+    }
+    if ((hostname === "www.google.com" && pathname.startsWith("/maps/")) || hostname === "maps.app.goo.gl") {
+      return { event: "directions_click", buttonId: "get_directions" };
+    }
+  }
+
+  if (origin !== window.location.origin) return null;
+
+  const path = pathname.replace(/\/$/, "") || "/";
+  if (path === "/download" || hash === "#download") {
+    return { event: "booking_cta_click", buttonId: "get_the_app" };
+  }
+
+  const buttonId = sections[hash] ?? pages[path];
+  if (buttonId) return { event: "site_cta_click", buttonId, params: { link_path: path } };
+
+  if (path.startsWith("/services/")) {
+    return { event: "site_cta_click", buttonId: "view_service", params: { link_path: path } };
+  }
+  if (path.startsWith("/locations/")) {
+    return { event: "site_cta_click", buttonId: "view_location", params: { link_path: path } };
+  }
+  if (path.startsWith("/blog/")) {
+    return { event: "site_cta_click", buttonId: "view_guide", params: { link_path: path } };
+  }
+  if (path.startsWith("/laundry-for-")) {
+    return { event: "site_cta_click", buttonId: "view_laundry_options", params: { link_path: path } };
+  }
   return null;
 }
 
-/** One listener for every link on the site, so new buttons are tracked without extra code. */
+/** Delegation covers shared links and buttons across client-side navigation. */
 export function Analytics() {
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const href = (e.target as Element).closest?.("a")?.getAttribute("href");
-      const found = href ? eventFor(href) : null;
-      if (found) track(found[0], { ...found[1], page_path: location.pathname });
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const control = event.target.closest<HTMLElement>("a[href], button[data-click-id], summary[data-click-id]");
+      if (!control || control.closest('[inert], :disabled, [aria-disabled="true"]')) return;
+
+      const link = control instanceof HTMLAnchorElement ? control : null;
+      if (event.type === "auxclick" && (event.button !== 1 || !link)) return;
+
+      const click = link ? linkClick(link) : null;
+      const buttonId = control.dataset.clickId ?? click?.buttonId;
+      if (!buttonId) return;
+
+      const region = control.closest<HTMLElement>("[data-click-location], section[id], section[aria-labelledby], header, footer");
+      const buttonLocation =
+        region?.dataset.clickLocation || region?.id || region?.getAttribute("aria-labelledby") || region?.localName || "main";
+      track(click?.event ?? "site_cta_click", {
+        ...click?.params,
+        button_id: buttonId,
+        button_location: buttonLocation,
+      });
     };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("auxclick", onClick, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("auxclick", onClick, true);
+    };
   }, []);
   return null;
 }

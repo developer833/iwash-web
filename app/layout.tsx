@@ -105,11 +105,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <FloatingContact />
         </MotionProvider>
-        <Script id="gtm-init">
+        <Script id="gtm-init" strategy="beforeInteractive">
           {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
+window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
 gtag('js', new Date());
-dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
         </Script>
         <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-5BWKMZM9" />
       </body>

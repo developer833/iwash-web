@@ -47,6 +47,7 @@ export function FaqList({ items }: { items: readonly Item[] }) {
               <button
                 id={buttonId}
                 type="button"
+                data-click-id={`faq_${i + 1}`}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}

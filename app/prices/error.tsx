@@ -19,6 +19,7 @@ export default function PricesError({ reset }: { error: Error; reset: () => void
         </p>
         <button
           type="button"
+          data-click-id="retry_price_list"
           onClick={reset}
           className="mt-6 inline-flex h-12 items-center rounded-[3px] bg-iwash-primary px-6 text-sm font-semibold text-white hover:bg-iwash-neutral"
         >

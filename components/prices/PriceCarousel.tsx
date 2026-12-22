@@ -58,12 +58,12 @@ export function PriceCarousel({ categoryName, items, services }: { categoryName:
 
       {items.length > 2 ? (
         <div className="mt-1 hidden items-center justify-end gap-2 md:flex">
-          <button type="button" onClick={() => page(-1)} disabled={edge.start} aria-label={`Previous ${categoryName}`} className={arrow}>
+          <button type="button" data-click-id="previous_price_item" onClick={() => page(-1)} disabled={edge.start} aria-label={`Previous ${categoryName}`} className={arrow}>
             <span aria-hidden="true" className="rotate-180">
               &rarr;
             </span>
           </button>
-          <button type="button" onClick={() => page(1)} disabled={edge.end} aria-label={`Next ${categoryName}`} className={arrow}>
+          <button type="button" data-click-id="next_price_item" onClick={() => page(1)} disabled={edge.end} aria-label={`Next ${categoryName}`} className={arrow}>
             <span aria-hidden="true">&rarr;</span>
           </button>
         </div>

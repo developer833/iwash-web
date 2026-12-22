@@ -43,7 +43,7 @@ export function FloatingContact() {
       : `pointer-events-none translate-y-4 scale-75 opacity-0 ${i ? "delay-0" : ""}`;
 
   return (
-    <div ref={ref} className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
+    <div ref={ref} data-click-location="floating_contact" className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
       {wa ? (
         <a
           href={wa}
@@ -75,6 +75,7 @@ export function FloatingContact() {
 
       <button
         type="button"
+        data-click-id={open ? "close_contact_options" : "open_contact_options"}
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Close contact options" : "Contact iWash"}
