@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { articles } from "@/lib/articles";
 import { servicePages } from "@/lib/servicePages";
+import { resolveServiceCards } from "@/lib/services";
 import { site } from "@/lib/site";
 
 /**
@@ -13,9 +14,12 @@ const known: Record<string, Set<string>> = {
   blog: new Set(articles.map((a) => a.slug)),
 };
 
+const serviceImages = new Set(resolveServiceCards().map((card) => card.image));
+
 export function proxy(request: NextRequest) {
-  const [, section, slug] = request.nextUrl.pathname.split("/");
-  if (known[section]?.has(slug)) return NextResponse.next();
+  const { pathname } = request.nextUrl;
+  const [, section, slug] = pathname.split("/");
+  if (known[section]?.has(slug) || serviceImages.has(pathname)) return NextResponse.next();
   return NextResponse.rewrite(new URL("/_missing", request.url));
 }
 
