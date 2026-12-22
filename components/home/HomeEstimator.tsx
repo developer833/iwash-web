@@ -1,6 +1,5 @@
 import type { PriceList } from "@/lib/pricing";
 import { site } from "@/lib/site";
-import { formatRupees } from "@/lib/format";
 import { PriceEstimator } from "@/components/prices/PriceEstimator";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -35,18 +34,10 @@ export function HomeEstimator({ priceList }: { priceList: PriceList | null }) {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-10 md:mt-14">
-          <PriceEstimator list={priceList} bookingHref={site.app.href} bookingLabel={site.app.label} />
+          <PriceEstimator categories={priceList.categories} bookingHref={site.app.href} bookingLabel={site.app.label} />
         </Reveal>
 
-        {priceList.delivery.length ? (
-          <ul aria-label="Delivery options" className="mt-8 flex flex-wrap gap-3 text-sm font-bold text-iwash-neutral">
-            {priceList.delivery.map((d) => (
-              <li key={d.name} className="rounded-full bg-white px-5 py-2.5 ring-1 ring-iwash-border">
-                {d.name}: {d.price === 0 ? "Free" : formatRupees(d.price)}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <p className="mt-8 text-sm text-iwash-ink-soft">{site.delivery.summary}</p>
       </div>
     </section>
   );

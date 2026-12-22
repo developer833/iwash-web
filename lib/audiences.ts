@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 /** Customer-specific landing pages. Same truthfulness rule as the rest of the site. */
 
 export type Audience = {
@@ -27,11 +29,11 @@ export const audiences: Audience[] = [
     needs: [
       { title: "A week of shirts", text: "Send them together for ironing, or for wash and fold, and choose one each morning." },
       { title: "Odd hours", text: "Pick the pickup slot in the app that fits your commute or work-from-home day." },
-      { title: "A tight deadline", text: "Call ahead to check availability for same-day or next-day delivery." },
+      { title: "A tight deadline", text: "Check availability for express delivery when you book." },
     ],
-    pricing: "Each item has its own rate with GST included. Standard delivery is free and takes 2 days; next-day and same-day are paid options.",
+    pricing: `Each item has its own rate with GST included. ${site.delivery.summary}`,
     services: ["ironing", "wash-and-fold", "express-laundry"],
-    guides: ["laundry-for-infopark-employees", "wash-and-fold-vs-wash-and-iron", "same-day-laundry-pickup-and-delivery-kochi"],
+    guides: ["laundry-for-infopark-employees", "wash-and-fold-vs-wash-and-iron", "laundry-delivery-options-kochi"],
     faqs: [
       { q: "Do you collect around Infopark?", a: "Yes. We collect around Infopark and in Kakkanad, close to our facility in the Cochin Special Economic Zone." },
       { q: "Can I send only shirts for ironing?", a: "Yes. Ironing is a service on its own and is priced per item." },

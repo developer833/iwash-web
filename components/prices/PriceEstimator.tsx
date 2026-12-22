@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { formatRupees } from "@/lib/format";
-import type { PriceItem, PriceList } from "@/lib/pricing";
+import type { PriceCategory, PriceItem } from "@/lib/pricing";
 import { site } from "@/lib/site";
 import { track } from "@/components/site/Analytics";
 
@@ -31,9 +31,9 @@ const key = (id: string, service: string) => `${id}|${service}`;
  * once. Prices include GST; delivery and add-ons are not included, and the
  * bill is based on the items actually received.
  */
-export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: PriceList; bookingHref: string; bookingLabel: string }) {
+export function PriceEstimator({ categories, bookingHref, bookingLabel }: { categories: PriceCategory[]; bookingHref: string; bookingLabel: string }) {
   const uid = useId();
-  const items = useMemo(() => list.categories.flatMap((c) => c.items).filter((i) => i.prices.length > 0), [list]);
+  const items = useMemo(() => categories.flatMap((c) => c.items).filter((i) => i.prices.length > 0), [categories]);
   const popular = useMemo(() => popularItems(items), [items]);
   const services = useMemo(() => {
     const seen = new Map<string, string>();
@@ -51,7 +51,7 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
     ? items.filter((i) => i.name.toLowerCase().includes(q))
     : tab === "popular"
       ? popular
-      : (list.categories.find((c) => c.id === tab)?.items ?? []).filter((i) => i.prices.length > 0);
+      : (categories.find((c) => c.id === tab)?.items ?? []).filter((i) => i.prices.length > 0);
 
   const lines = useMemo(() => {
     const out: { id: string; name: string; label: string; perKg: boolean; quantity: number; unit: number }[] = [];
@@ -137,7 +137,7 @@ export function PriceEstimator({ list, bookingHref, bookingLabel }: { list: Pric
             <button type="button" data-click-id="estimate_popular_items" role="tab" aria-selected={tab === "popular"} onClick={() => setTab("popular")} className={chip(tab === "popular")}>
               Popular
             </button>
-            {list.categories
+            {categories
               .filter((c) => c.items.some((i) => i.prices.length > 0))
               .map((c) => (
                 <button key={c.id} type="button" data-click-id={`estimate_category_${c.id}`} role="tab" aria-selected={tab === c.id} onClick={() => setTab(c.id)} className={chip(tab === c.id)}>

@@ -30,9 +30,7 @@ import { whatsappHref } from "@/components/site/WhatsAppButton";
  * directly beneath. Those answers also feed the FAQPage structured data, so the
  * markup and the visible copy cannot drift apart.
  *
- * Turnaround: standard delivery is free and takes 2 days; next-day and same-day
- * are paid options (confirmed by the business). Prices and delivery charges are
- * read from the live price list, never typed here.
+ * Standard delivery takes 2 days. Item prices come from the live price list.
  */
 
 const path = "/laundry-service-kochi";
@@ -81,14 +79,8 @@ function priceOf(list: PriceList | null, name: string, service: ServiceType) {
   return item && price ? `${formatRupees(price.price)}${item.perKg ? "/kg" : ""}` : null;
 }
 
-function paidDelivery(list: PriceList | null) {
-  const paid = (list?.delivery ?? []).filter((d) => d.price > 0);
-  return paid.map((d) => `${d.name.toLowerCase()} costs ${formatRupees(d.price)}`).join(" and ");
-}
-
 /** Question and answer pairs. Every one of them is visible on the page. */
-function capsules(list: PriceList | null) {
-  const paid = paidDelivery(list);
+function capsules() {
   return {
     send: {
       q: "What can I send in one iWash order?",
@@ -112,7 +104,7 @@ function capsules(list: PriceList | null) {
     },
     turnaround: {
       q: "How long does laundry take?",
-      a: `Standard delivery takes 2 days and is free. ${paid ? `If you need it sooner, ${paid}.` : "Faster delivery options are listed in the app."}`,
+      a: site.delivery.summary,
     },
     ironing: {
       q: "Can I book only ironing near me?",
@@ -135,7 +127,7 @@ function capsules(list: PriceList | null) {
 
 const faqKeys = ["nearMe", "turnaround", "ironing", "missing", "why"] as const;
 
-function structuredData(list: PriceList | null) {
+function structuredData(qa: ReturnType<typeof capsules>) {
   return [
     {
       "@context": "https://schema.org",
@@ -174,7 +166,7 @@ function structuredData(list: PriceList | null) {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: Object.values(capsules(list)).map((c) => ({
+      mainEntity: Object.values(qa).map((c) => ({
         "@type": "Question",
         name: c.q,
         acceptedAnswer: { "@type": "Answer", text: c.a },
@@ -193,13 +185,13 @@ function Tick() {
 
 export default async function LaundryServiceKochiPage() {
   const list = await getPriceList();
-  const qa = capsules(list);
+  const qa = capsules();
   const whatsApp = whatsappHref();
 
   const shirtWash = priceOf(list, "Shirt", "wash-fold");
   const shirtIron = priceOf(list, "Shirt", "ironing-only");
   const facts = [
-    { value: "Free", label: "Standard delivery, back in 2 days" },
+    { value: "Free", label: `Standard delivery in ${site.delivery.standardDays} days` },
     ...(shirtWash ? [{ value: shirtWash, label: "Shirt, washed and folded" }] : []),
     ...(shirtIron ? [{ value: shirtIron, label: "Shirt, ironing only" }] : []),
     { value: String(site.areas.length), label: "Kochi areas we collect from" },
@@ -222,7 +214,7 @@ export default async function LaundryServiceKochiPage() {
     <div style={{ "--accent": "var(--color-iwash-primary)" } as CSSProperties}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(list)).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(qa)).replace(/</g, "\\u003c") }}
       />
       <ScrollProgress />
 
@@ -254,7 +246,7 @@ export default async function LaundryServiceKochiPage() {
             </h1>
             <p className="lede mt-6 max-w-xl">
               iWash is a laundry app for Kochi (Cochin) and Ernakulam. Book washing and ironing in one order, and we handle it
-              at our own facility in Kakkanad. Standard delivery brings your order back free in 2 days.
+              at our own facility in Kakkanad. {site.delivery.standard}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href={site.app.href} size="lg">
@@ -381,16 +373,6 @@ export default async function LaundryServiceKochiPage() {
                 {qa.cost.q}
               </h2>
               <p className={answer}>{qa.cost.a}</p>
-              {list?.delivery.length ? (
-                <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-                  {list.delivery.map((d) => (
-                    <li key={d.name} className={`rounded-3xl p-5 ${d.price === 0 ? "bg-iwash-primary text-white" : "bg-white ring-1 ring-iwash-border"}`}>
-                      <p className="display text-3xl">{d.price === 0 ? "Free" : formatRupees(d.price)}</p>
-                      <p className={`mt-2 text-sm font-semibold ${d.price === 0 ? "text-white" : "text-iwash-ink-soft"}`}>{d.name}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
               <p className="mt-6 text-sm leading-relaxed text-iwash-ink-soft">
                 Your bill is based on the items we receive and check.{" "}
                 <Link href="/prices" className={link}>
@@ -429,7 +411,7 @@ export default async function LaundryServiceKochiPage() {
             <div id="estimate" className="mt-16 scroll-mt-24 md:mt-20">
               <h3 className="display display-sm text-iwash-neutral">Estimate your order</h3>
               <div className="mt-6">
-                <PriceEstimator list={list} bookingHref={site.app.href} bookingLabel={site.app.label} />
+                <PriceEstimator categories={list.categories} bookingHref={site.app.href} bookingLabel={site.app.label} />
               </div>
             </div>
           ) : null}
@@ -451,7 +433,7 @@ export default async function LaundryServiceKochiPage() {
               { title: "Book", text: "Choose your services and a pickup slot in the app." },
               { title: "Hand over", text: "Give the bag to the iWash driver at your door." },
               { title: "Care", text: "We inspect every item, then wash or iron it according to your booking." },
-              { title: "Delivered", text: "It comes back to your door: free in 2 days, or sooner with a paid option." },
+              { title: "Delivered", text: site.delivery.standard },
             ]}
           />
           <div className="mt-10">

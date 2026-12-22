@@ -13,6 +13,7 @@
 
 import type { Photo } from "@/lib/assets";
 import type { ServiceType } from "@/lib/format";
+import { site } from "@/lib/site";
 
 export type HeroVariant = "expand" | "split" | "cover" | "curtains" | "strip" | "layers";
 export type StoryVariant = "pinned" | "wipe" | "index" | "stack" | "sideways" | "chapters";
@@ -586,28 +587,28 @@ export const servicePages: ServicePage[] = [
   {
     slug: "express-laundry",
     name: "Express Laundry",
-    title: "Same Day Laundry in Kochi: Express Service",
-    description: "Need laundry back fast in Kochi? iWash offers paid next-day and same-day delivery. See current charges and confirm availability.",
+    title: "Express Laundry Delivery in Kochi",
+    description: "Free 2-day standard laundry delivery in Kochi. Express delivery is available as an optional add-on.",
     hero: "split",
     story: "index",
     bento: {
       layout: "a",
-      caption: "When two days is too long.",
-      fact: { value: "2 speeds", label: "Paid next-day and same-day delivery, on top of free standard delivery." },
+      caption: "Choose the return time that works for you.",
+      fact: { value: `${site.delivery.standardDays} days`, label: "Free standard delivery" },
       send: ["Office wear", "Everyday clothes", "Uniforms", "Sarees", "Kurtas"],
-      care: ["Call to confirm it can be done", "Choose the delivery speed", "We collect from your door", "Delivered back"],
+      care: ["Choose a pickup slot", "Confirm your return time", "We collect from your door", "Delivered back"],
     },
-    word: "Soon",
-    headline: ["Back sooner,", "when it matters."],
-    intro: "For the trip, the interview or the function: choose next-day or same-day delivery. Call first so we can confirm it for your address and items.",
-    storyTitle: "When plans change",
+    word: "Delivery",
+    headline: ["Free 2-day delivery,", "with express available."],
+    intro: `${site.delivery.summary} Check availability when you book.`,
+    storyTitle: "Plan your return",
     pairs: [
-      { problem: "The trip is tomorrow", detail: "The clothes you want to pack are still in the basket.", solution: "Next-day delivery", answer: "Pick the next-day option. Its current charge is shown on this page." },
-      { problem: "The function is tonight", detail: "Two days is no use at all.", solution: "Ask for same day", answer: "Same-day delivery is a paid option. Call early so we can confirm the timing." },
-      { problem: "Not everything is urgent", detail: "Paying for speed on a whole bag wastes money.", solution: "Split the order", answer: "Send urgent pieces at the faster speed and the rest by free standard delivery." },
+      { problem: "A regular laundry load", detail: "You've got a few days before you need it back.", solution: "Standard delivery", answer: site.delivery.standard },
+      { problem: "A tighter deadline", detail: "You need a few pieces back sooner than usual.", solution: "Check express availability", answer: "You can select express delivery as an add-on when it's available for your order." },
+      { problem: "Bulky or delicate items", detail: "Some pieces can take longer to finish.", solution: "Confirm your return date", answer: "Check the timing for those items when you book." },
     ],
-    marquee: ["Next day", "Same day", "Pickup", "Delivery"],
-    band: "Ready before you are.",
+    marquee: ["Pickup", "Laundry", "Delivery"],
+    band: "Back at your doorstep.",
     photos: [
       shot("ironing", 2, 1700, 1133, "Pressed tops on white hangers along a display rail."),
       shot("wash-and-fold", 2, 1700, 1133, "A row of front-loading washing machines."),
@@ -615,8 +616,8 @@ export const servicePages: ServicePage[] = [
     ],
     price: { kind: "delivery" },
     faqs: [
-      { q: "Is same-day laundry always available?", a: "No promise is made for every order. It depends on the pickup time, your address and the items, so call us to confirm before you rely on it." },
-      { q: "What does express delivery cost?", a: "The current next-day and same-day charges are listed on this page and on the price list, in addition to the item prices." },
+      { q: "How long does standard delivery take?", a: site.delivery.standard },
+      { q: "Can I get my laundry back sooner?", a: "Express delivery is an optional add-on. Confirm availability when you book." },
       reach,
     ],
     related: ["ironing", "wash-and-fold", "pickup-delivery"],

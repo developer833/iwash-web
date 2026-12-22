@@ -10,7 +10,6 @@ import { audiences } from "@/lib/audiences";
 import { getLocation } from "@/lib/locations";
 import { areaShareImage, pageMetadata } from "@/lib/metadata";
 import { getPriceList } from "@/lib/pricing";
-import { formatRupees } from "@/lib/format";
 import { getServicePage } from "@/lib/servicePages";
 import { ButtonLink } from "@/components/ui/Button";
 import { StoreBadges } from "@/components/ui/StoreBadges";
@@ -71,7 +70,6 @@ export default async function AreaPage({ params }: PageProps<"/locations/[slug]"
   const name = area.name;
   const subs = content.localities;
   const chat = whatsappHref(`Hi iWash, I would like to book a laundry pickup in ${name}.`);
-  const delivery = list?.delivery ?? [];
 
   const faqs = [
     ...content.faqs,
@@ -192,17 +190,8 @@ export default async function AreaPage({ params }: PageProps<"/locations/[slug]"
               app. <Link href="/prices" className={link}>See the full price list</Link>.
             </p>
             <div className="mt-8">
-              <PriceEstimator list={list} bookingHref={site.app.href} bookingLabel="Book a pickup" />
+              <PriceEstimator categories={list.categories} bookingHref={site.app.href} bookingLabel="Book a pickup" />
             </div>
-            {delivery.length ? (
-              <ul aria-label="Delivery options" className="mt-6 flex flex-wrap gap-3 text-sm font-bold text-iwash-neutral">
-                {delivery.map((d) => (
-                  <li key={d.name} className="rounded-full bg-white px-5 py-2.5 ring-1 ring-iwash-border">
-                    {d.name}: {d.price === 0 ? "Free" : formatRupees(d.price)}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
           </section>
         ) : null}
 

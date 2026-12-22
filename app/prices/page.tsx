@@ -28,6 +28,8 @@ const rows = "mt-5 divide-y divide-iwash-border border-y border-iwash-border";
 export default async function PricesPage() {
   const list = await getPriceList();
   const hasPerKg = list?.categories.some((c) => c.items.some((i) => i.perKg)) ?? false;
+  const delivery = list?.delivery ?? [];
+  const addons = list?.addons ?? [];
 
   return (
     <>
@@ -100,54 +102,10 @@ export default async function PricesPage() {
                 </h2>
               </div>
               <div className="mt-12 md:mt-16">
-                <PriceEstimator list={list} bookingHref={site.app.href} bookingLabel={site.app.label} />
+                <PriceEstimator categories={list.categories} bookingHref={site.app.href} bookingLabel={site.app.label} />
               </div>
             </div>
           </section>
-
-          {list.delivery.length > 0 || list.addons.length > 0 ? (
-            <section aria-label="Delivery and add-ons" className="mx-auto max-w-[1680px] px-5 py-20 md:px-10 md:py-28">
-              <div className="grid gap-14 md:grid-cols-2 md:gap-10">
-                {list.delivery.length > 0 ? (
-                  <div>
-                    <h2 className="display display-sm text-iwash-neutral">Delivery</h2>
-                    <ul className={rows}>
-                      {list.delivery.map((d) => (
-                        <li key={d.name} className="flex items-baseline justify-between gap-6 py-4">
-                          <span>
-                            <span className="font-medium text-iwash-neutral">{d.name}</span>
-                            <span className="ml-2 text-sm text-iwash-ink-soft">
-                              {d.days === 0 ? "same day" : d.days === 1 ? "1 day" : `${d.days} days`}
-                            </span>
-                          </span>
-                          <span className="font-semibold tabular-nums text-iwash-neutral">
-                            {d.price === 0 ? "Free" : formatRupees(d.price)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-
-                {list.addons.length > 0 ? (
-                  <div>
-                    <h2 className="display display-sm text-iwash-neutral">Add-ons</h2>
-                    <ul className={rows}>
-                      {list.addons.map((addon) => (
-                        <li key={addon.name} className="flex items-baseline justify-between gap-6 py-4">
-                          <span className="font-medium text-iwash-neutral">{addon.name}</span>
-                          <span className="tabular-nums">
-                            <span className="font-semibold text-iwash-neutral">{formatRupees(addon.price)}</span>
-                            <span className="text-sm text-iwash-ink-soft">{addon.perItem ? " per item" : " per order"}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            </section>
-          ) : null}
         </>
       ) : (
         <div className="mx-auto max-w-[1680px] px-5 pb-24 md:px-10">
@@ -169,6 +127,47 @@ export default async function PricesPage() {
           </div>
         </div>
       )}
+
+      <section id="delivery" aria-labelledby="delivery-heading" className="mx-auto max-w-[1680px] scroll-mt-24 px-5 py-20 md:px-10 md:py-28">
+        <div className="grid gap-14 md:grid-cols-2 md:gap-10">
+          <div>
+            <h2 id="delivery-heading" className="display display-sm text-iwash-neutral">Delivery</h2>
+            <p className="mt-4 text-iwash-ink-soft">{site.delivery.summary}</p>
+            {delivery.length > 0 ? (
+              <ul className={rows}>
+                {delivery.map((d) => (
+                  <li key={d.name} className="flex items-baseline justify-between gap-6 py-4">
+                    <span>
+                      <span className="font-medium text-iwash-neutral">{d.name}</span>
+                      <span className="ml-2 text-sm text-iwash-ink-soft">{d.days === 1 ? "1 day" : `${d.days} days`}</span>
+                    </span>
+                    <span className="font-semibold tabular-nums text-iwash-neutral">
+                      {d.price === 0 ? "Free" : formatRupees(d.price)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+
+          {addons.length > 0 ? (
+            <div>
+              <h2 className="display display-sm text-iwash-neutral">Add-ons</h2>
+              <ul className={rows}>
+                {addons.map((addon) => (
+                  <li key={addon.name} className="flex items-baseline justify-between gap-6 py-4">
+                    <span className="font-medium text-iwash-neutral">{addon.name}</span>
+                    <span className="tabular-nums">
+                      <span className="font-semibold text-iwash-neutral">{formatRupees(addon.price)}</span>
+                      <span className="text-sm text-iwash-ink-soft">{addon.perItem ? " per item" : " per order"}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      </section>
 
       <section aria-labelledby="price-how" className="mx-auto max-w-[1680px] px-5 py-20 md:px-10">
         <h2 id="price-how" className="display display-sm text-iwash-neutral">

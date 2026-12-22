@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { easeOut } from "@/lib/motion";
+import { site } from "@/lib/site";
 import { Bubbles } from "@/components/areas/Bubbles";
 
 type Step = {
@@ -46,7 +47,7 @@ const steps: Step[] = [
   {
     id: "deliver",
     title: "Delivered back",
-    text: "Back at your doorstep, clean and ready to put away.",
+    text: site.delivery.standard,
     src: "/steps/delivery.webp",
     alt: "A blue iWash Laundry bag waiting on a doorstep in front of a white front door.",
   },

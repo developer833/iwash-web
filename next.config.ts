@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
     { source: "/services", destination: "/#services", permanent: true },
     { source: "/services/blanket-cleaning", destination: "/services/blankets", permanent: true },
     { source: "/services/commercial-laundry", destination: "/laundry-for-businesses", permanent: true },
+    { source: "/blog/same-day-laundry-pickup-and-delivery-kochi", destination: "/blog/laundry-delivery-options-kochi", permanent: true },
     { source: "/about", destination: "/", permanent: true },
   ],
   experimental: {

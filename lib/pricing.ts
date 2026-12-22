@@ -145,8 +145,12 @@ async function loadPriceList(): Promise<PriceList | null> {
     const name = str(row, "name");
     const price = num(row.price);
     if (!name || price === undefined) continue;
-    if (row.isDeliveryAddon === true) delivery.push({ name, price, days: num(row.deliveryDays) ?? 0 });
-    else if (price > 0) addons.push({ name, price, perItem: str(row, "scope") === "item" });
+    if (row.isDeliveryAddon === true) {
+      const days = num(row.deliveryDays);
+      if (days !== undefined && days >= 1) delivery.push({ name, price, days });
+    } else if (price > 0) {
+      addons.push({ name, price, perItem: str(row, "scope") === "item" });
+    }
   }
 
   const used = new Set(categories.flatMap((c) => c.items).flatMap((i) => i.prices.map((p) => p.serviceType)));

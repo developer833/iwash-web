@@ -25,6 +25,10 @@ export type HoursRow = {
  */
 export type SiteHours = { pickupDelivery: HoursRow[]; store: HoursRow[] };
 
+const standardDeliveryDays = 2;
+const standardDelivery = `Standard delivery is free and takes ${standardDeliveryDays} days.`;
+const deliverySummary = `${standardDelivery} Express delivery is available as an add-on.`;
+
 export const site = {
   name: "iWash Laundry",
   shortName: "iWash",
@@ -74,8 +78,9 @@ export const site = {
 
   /** Confirmed by the business. Charges for faster delivery come from the live price list. */
   delivery: {
-    standardDays: 2,
-    summary: "Standard delivery is free and takes 2 days. Next-day and same-day delivery are paid options.",
+    standardDays: standardDeliveryDays,
+    standard: standardDelivery,
+    summary: deliverySummary,
   },
 
   address: {
@@ -167,7 +172,7 @@ export const site = {
     { id: "pickup", title: "Pickup", text: "We collect your laundry from your door." },
     { id: "care", title: "Care", text: "Each garment is sorted, inspected, washed and dried." },
     { id: "finish", title: "Finish", text: "Steamed, pressed or folded, then packed." },
-    { id: "deliver", title: "Deliver", text: "Back to your doorstep: free in 2 days, or sooner with a paid option." },
+    { id: "deliver", title: "Deliver", text: standardDelivery },
   ],
 
   faqs: [
@@ -189,7 +194,7 @@ export const site = {
     },
     {
       q: "How long does delivery take?",
-      a: "Standard delivery is free and takes 2 days. Next-day and same-day delivery are paid options. For bulky or delicate items, confirm the date when you book.",
+      a: `${deliverySummary} For bulky or delicate items, confirm the date when you book.`,
     },
     {
       q: "How is the price worked out?",

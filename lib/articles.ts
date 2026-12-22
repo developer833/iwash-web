@@ -6,6 +6,8 @@
  * link to the price list, which is live.
  */
 
+import { site } from "@/lib/site";
+
 export type Section = { h: string; p: string[]; list?: string[] };
 
 export type Article = {
@@ -27,7 +29,7 @@ export const articles: Article[] = [
     description: "What decides a laundry bill in Kochi: per-item rates, service type, bulky items and delivery speed. With iWash's live price list.",
     date,
     sections: [
-      { h: "The four things that decide your bill", p: ["Laundry shops in Kochi charge either by weight or by item. iWash charges per item, so the bill depends on what you send rather than on how heavy the bag is."], list: ["The items: a shirt, a saree and a comforter each have their own rate.", "The service: wash and fold and ironing are priced separately.", "Bulky items: carpets and curtains are priced per kilogram.", "Delivery speed: standard delivery is free; next-day and same-day cost extra."] },
+      { h: "The four things that decide your bill", p: ["Laundry shops in Kochi charge either by weight or by item. iWash charges per item, so the bill depends on what you send rather than on how heavy the bag is."], list: ["The items: a shirt, a saree and a comforter each have their own rate.", "The service: wash and fold and ironing are priced separately.", "Bulky items: carpets and curtains are priced per kilogram.", site.delivery.summary] },
       { h: "Where to see current rates", p: ["Rates change, so this guide does not copy them. The [iWash price list](/prices) is read from the same system that bills orders, and every price includes GST. The [estimator](/prices#estimate) adds up a sample bag for you."] },
       { h: "Ways to keep the cost down", p: ["Send only what you cannot easily do at home, choose [ironing only](/services/ironing) for clothes you have already washed, and use standard delivery when nothing is urgent. New customers get 50% off their first order in the app."] },
     ],
@@ -41,7 +43,7 @@ export const articles: Article[] = [
     sections: [
       { h: "Book a slot", p: ["Open the iWash app, choose what you need and pick a pickup time. If you would rather talk, call us. See [how to book in the app](/blog/how-to-book-laundry-pickup-iwash-app)."] },
       { h: "Hand over at the door", p: ["Put your laundry in a bag and give it to the driver. You do not need to count it first: the bill is based on the items received and checked at our facility."] },
-      { h: "Cleaning and return", p: ["Items are sorted and inspected, then washed, pressed or folded at our own facility in the Cochin Special Economic Zone. Standard delivery is free and takes 2 days, with paid next-day and same-day options."] },
+      { h: "Cleaning and return", p: [`Items are sorted and inspected, then washed, pressed or folded at our own facility in the Cochin Special Economic Zone. ${site.delivery.summary}`] },
       { h: "Where we collect", p: ["We collect in [Kakkanad](/locations/kakkanad), around [Infopark](/locations/infopark), and in [Palarivattom](/locations/palarivattom), [Aluva](/locations/aluva) and [Pukkattupady](/locations/pukkattupady). The [Kochi laundry page](/laundry-service-kochi) has the full picture."] },
     ],
     related: ["how-to-book-laundry-pickup-iwash-app", "choose-a-laundry-service-kochi"],
@@ -142,14 +144,14 @@ export const articles: Article[] = [
     related: ["laundry-during-kerala-monsoon"],
   },
   {
-    slug: "same-day-laundry-pickup-and-delivery-kochi",
-    title: "Same-day laundry pickup and delivery in Kochi",
-    description: "When you need laundry back fast in Kochi: iWash's next-day and same-day paid options, and what to check before booking.",
+    slug: "laundry-delivery-options-kochi",
+    title: "Standard and express laundry delivery in Kochi",
+    description: "How iWash's free 2-day standard laundry delivery works in Kochi and how to choose optional express delivery.",
     date,
     sections: [
-      { h: "The three speeds", p: ["Standard delivery is free and takes 2 days. Next-day and same-day delivery are paid options, with the current charges on the [price list](/prices). More on the [express laundry page](/services/express-laundry)."] },
-      { h: "Before you rely on same day", p: ["Call us first. Whether a same-day order is possible depends on when it is collected, your address and what you send. Bulky or delicate items may need longer."] },
-      { h: "Make it quicker", p: ["Book early, have the bag ready at the slot, and send only the urgent pieces at the faster speed."] },
+      { h: "Standard delivery", p: [`${site.delivery.standard} Choose a pickup slot in the app and get your laundry back at your door.`] },
+      { h: "When you need it sooner", p: ["[Express delivery](/services/express-laundry) is available as an add-on. See [delivery options](/prices#delivery) and check availability when you book."] },
+      { h: "Plan for bulky or delicate items", p: ["Some items can take longer to finish. Confirm the return date when you book if you're sending bulky or delicate pieces."] },
     ],
     related: ["how-laundry-pickup-and-delivery-works-kochi"],
   },

@@ -28,7 +28,7 @@ Volumes are **India-wide** monthly figures from Ubersuggest; it gave no Kochi-on
 | Price | laundry price/rates Kochi, ironing charges (n/c) | `/prices` |
 | Ironing | iron laundry near me (720, 22) | `/services/ironing` |
 | Shoes | shoe laundry near me (9,900, 13) | `/services/shoe-cleaning` |
-| Fast | express laundry near me (880, 24); same day laundry Kochi (n/c) | `/services/express-laundry` |
+| Express delivery | express laundry near me (880, 24) | `/services/express-laundry` |
 | Wash and fold, carpet, curtain, blanket | n/c | matching `/services/` page |
 | Commercial and bulk | n/c | `/laundry-for-businesses` |
 | Professionals, students, hostels | n/c | `/laundry-for-*` |
@@ -98,7 +98,7 @@ Layout shift was 0.07 or lower on the 12 pages checked. Interaction delay (INP) 
 - Home to Kochi and `/locations`; Kochi to services, areas, customer pages, guides.
 - Services to areas, Kochi, guides index. Areas to services, Kochi, prices.
 - Guides to services, prices, areas; customer pages to services, guides, Kochi.
-- No orphans. Weakest: the same-day guide and other niche guides (1-2 linking pages).
+- No orphans. Weakest: the delivery options guide and other niche guides (1-2 linking pages).
 
 ## 10. Monitoring
 
@@ -120,7 +120,7 @@ A store click is **not** an install or a booking. Track installs in Play Console
 3. Opening hours: three versions existed, so none are shown.
 4. "All over Kerala": confirm real coverage outside the five Kochi areas.
 5. 50% first-order offer terms.
-6. Same-day cut-off time and turnaround for bulky items.
+6. Turnaround for bulky items.
 7. Service wording to confirm: curtains can be taken down and bagged, shoes go in a separate bag, routine bulk linen pickups.
 8. Google Business Profile link (add it to the business structured data), and keep its name, address and phone identical to the site.
 9. Real facility and team photos. `facility.webp` looks possibly AI-generated; service pages use stock photos (`PHOTO-CREDITS.md`).
