@@ -5,7 +5,7 @@ import { AppDownloadSection } from "@/components/home/AppDownloadSection";
 
 export const metadata: Metadata = pageMetadata({
   title: "Download the iWash app",
-  description: `Download the ${site.name} app from Google Play or the App Store to book laundry and dry cleaning pickup and delivery all over ${site.region}.`,
+  description: `Download the ${site.name} app from Google Play or the App Store to book laundry pickup and delivery all over ${site.region}.`,
   path: "/download",
 });
 

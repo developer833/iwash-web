@@ -19,7 +19,6 @@ const priceFaqs = [
   { q: "Is laundry charged per kg or per item?", a: "Per item. A few bulky items, such as carpets and curtains, are charged per kilogram." },
   { q: "Do prices include GST?", a: "Yes. Every price on the list includes GST." },
   { q: "What are the ironing charges?", a: "Each garment has its own ironing rate, shown beside its wash and fold rate in the price list above." },
-  { q: "What does dry cleaning cost?", a: "Dry cleaning is priced by quotation. Call us with the garments before you book." },
   { q: "Is delivery free?", a: site.delivery.summary },
 ];
 
@@ -76,16 +75,6 @@ export default async function PricesPage() {
                   </dd>
                 </div>
               ) : null}
-              <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                <dt className="text-sm font-semibold text-iwash-neutral">Dry cleaning</dt>
-                <dd className="text-sm leading-relaxed text-iwash-ink-soft">
-                  For dry cleaning or anything not listed, call us for a quote on{" "}
-                  <a href={site.contact.phoneHref} className={`${link} whitespace-nowrap`}>
-                    {site.contact.phone}
-                  </a>
-                  .
-                </dd>
-              </div>
             </dl>
           </div>
         </div>
@@ -196,7 +185,6 @@ export default async function PricesPage() {
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/laundry-service-kochi" className={link}>Laundry pickup in Kochi</Link>
           <Link href="/blog/per-item-vs-per-kg-laundry-pricing" className={link}>Per-item vs per-kg pricing</Link>
-          <Link href="/services/dry-cleaning" className={link}>Dry cleaning quotes</Link>
         </p>
       </section>
 

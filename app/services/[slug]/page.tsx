@@ -114,7 +114,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
             {page.name}: turnaround and pickup areas
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-iwash-ink-soft">
-            {page.price.kind === "quote" ? "The return date is confirmed with your quote." : `${site.delivery.summary} For bulky or delicate items, confirm the date when you book.`}
+            {site.delivery.summary} For bulky or delicate items, confirm the date when you book.
           </p>
           <ul className="mt-6 flex flex-wrap gap-3">
             {site.areas.map((a) => (
@@ -189,7 +189,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
         </div>
       </section>
 
-      <ServiceDock name={page.name} quote={page.price.kind === "quote"} />
+      <ServiceDock name={page.name} />
     </div>
   );
 }

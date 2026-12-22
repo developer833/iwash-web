@@ -34,16 +34,6 @@ const art: Record<string, ReactNode> = {
       </g>
     </>
   ),
-  "dry-cleaning": (
-    <g className="svc-sway">
-      <path d="M100 52c0-8 12-8 12-18a12 12 0 0 0-24 0" />
-      <path d="M100 52 36 92h128Z" />
-      <path d="M58 92 46 178h108L142 92" />
-      <path d="m82 92 18 34 18-34M100 126v52" />
-      <circle cx="108" cy="144" r="3" />
-      <circle cx="108" cy="162" r="3" />
-    </g>
-  ),
   "inner-wear": (
     <>
       <path d="M16 46q84 26 168 0" />

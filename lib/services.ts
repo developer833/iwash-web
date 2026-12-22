@@ -39,14 +39,6 @@ export const serviceCards: ServiceCard[] = [
     image: "/services/ironing.png",
   },
   {
-    slug: "dry-cleaning",
-    name: "Dry Cleaning",
-    text: "Suits and occasion wear, handled with care. Call us for a quote.",
-    glyph: "suit",
-    href: "tel:+919544500084",
-    image: "/services/drycleaning.png",
-  },
-  {
     slug: "inner-wear",
     name: "Inner Wear",
     text: "Gentle, hygienic washing for innerwear and everyday basics.",

@@ -42,7 +42,7 @@ export function WordBand({ words }: { words: string[] }) {
 }
 
 /** Floating action pill, shown once the opening section has been read. */
-export function ServiceDock({ name, quote }: { name: string; quote: boolean }) {
+export function ServiceDock({ name }: { name: string }) {
   const [show, setShow] = useState(false);
   const { scrollY } = useScroll();
 
@@ -62,16 +62,14 @@ export function ServiceDock({ name, quote }: { name: string; quote: boolean }) {
         <span aria-hidden="true">&larr;</span>
       </Link>
       <span className="hidden whitespace-nowrap px-3 text-sm font-semibold sm:block">{name}</span>
-      {!quote ? (
-        <a href="#prices" className="flex h-10 items-center rounded-full px-4 text-sm font-semibold hover:bg-white/15">
-          Prices
-        </a>
-      ) : null}
+      <a href="#prices" className="flex h-10 items-center rounded-full px-4 text-sm font-semibold hover:bg-white/15">
+        Prices
+      </a>
       <Link
-        href={quote ? site.contact.phoneHref : site.app.href}
+        href={site.app.href}
         className="flex h-10 items-center whitespace-nowrap rounded-full bg-white px-5 text-sm font-bold text-iwash-neutral"
       >
-        {quote ? "Call for quote" : "Book pickup"}
+        Book pickup
       </Link>
     </div>
   );

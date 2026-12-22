@@ -15,7 +15,7 @@ export function GET() {
     "## Pages",
     "",
     `- [Home](${site.url}/): Services, how it works, service areas and FAQ`,
-    `- [Laundry service in Kochi](${site.url}/laundry-service-kochi): Pickup and delivery across Kochi for laundry, ironing and dry cleaning`,
+    `- [Laundry service in Kochi](${site.url}/laundry-service-kochi): Laundry and ironing pickup and delivery across Kochi`,
     `- [Prices](${site.url}/prices): Current price list per item, GST included`,
     `- [Customer testimonials](${site.url}/testimonials): Video stories from iWash customers`,
     `- [Contact](${site.url}/contact): Phone, WhatsApp, email and address`,

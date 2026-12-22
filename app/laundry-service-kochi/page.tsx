@@ -39,7 +39,7 @@ const path = "/laundry-service-kochi";
 const pageUrl = `${site.url}${path}`;
 const title = "Laundry Service in Kochi | Doorstep Pickup & Delivery | iWash";
 const description =
-  "Doorstep laundry, ironing and dry cleaning in Kakkanad, Infopark, Palarivattom, Aluva and Pukkattupady. Free 2-day delivery. 50% off your first app order.";
+  "Doorstep laundry and ironing in Kakkanad, Infopark, Palarivattom, Aluva and Pukkattupady. Free 2-day delivery. 50% off your first app order.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -62,15 +62,14 @@ const shell = "mx-auto max-w-[1400px] px-5 md:px-10";
 /** A representative item per card, so "from" prices are honest and specific. */
 type Sample = { item: string; service: ServiceType; label: string };
 
-const cards: { slug: string; span: string; sample?: Sample; note?: string }[] = [
+const cards: { slug: string; span: string; sample: Sample }[] = [
   { slug: "wash-and-fold", span: "col-span-2 md:row-span-2", sample: { item: "Shirt", service: "wash-fold", label: "Shirt" } },
   { slug: "ironing", span: "col-span-2", sample: { item: "Shirt", service: "ironing-only", label: "Shirt" } },
-  { slug: "dry-cleaning", span: "", note: "Quote by phone" },
   { slug: "bedsheets-and-covers", span: "", sample: { item: "Bedsheet (Double)", service: "wash-fold", label: "Double sheet" } },
   { slug: "blankets", span: "", sample: { item: "Normal Blanket", service: "wash-fold", label: "Blanket" } },
   { slug: "curtain-cleaning", span: "", sample: { item: "Curtains", service: "wash-fold", label: "Curtains" } },
   { slug: "carpet-cleaning", span: "", sample: { item: "Carpet", service: "wash-fold", label: "Carpet" } },
-  { slug: "shoe-cleaning", span: "", sample: { item: "Shoes", service: "wash-fold", label: "Pair" } },
+  { slug: "shoe-cleaning", span: "col-span-2", sample: { item: "Shoes", service: "wash-fold", label: "Pair" } },
 ];
 const moreSlugs = ["apparel", "inner-wear", "bath-linen", "pickup-delivery"];
 
@@ -93,7 +92,7 @@ function capsules(list: PriceList | null) {
   return {
     send: {
       q: "What can I send in one iWash order?",
-      a: "You can send everyday clothes, ironing, dry cleaning, bedsheets, curtains and shoes together in a single booking. We sort the bag at our facility, so you do not need separate pickups for separate services.",
+      a: "You can send everyday clothes, items for ironing, bedsheets, curtains and shoes in one booking. We sort the bag at our facility, so you do not need separate pickups for separate services.",
     },
     cost: {
       q: "How much does laundry cost in Kochi with iWash?",
@@ -119,10 +118,6 @@ function capsules(list: PriceList | null) {
       q: "Can I book only ironing near me?",
       a: "Yes, you can book ironing on its own, and our driver collects and returns it the same way as a laundry order. Shirts, trousers, kurtas and sarees are steam pressed, priced per item.",
     },
-    dryClean: {
-      q: "Do you do dry cleaning in Kochi?",
-      a: `Yes, we dry clean suits and occasion wear, and we collect and return them from your door like any other order. Dry cleaning is priced by quote, so call ${phone} before you book.`,
-    },
     missing: {
       q: "What happens if a piece of clothing goes missing?",
       a: `We inspect every item before washing and bill only for the items we actually received, so what came in is on record from the start. If something looks wrong with your order, call us on ${phone} and we will look into it with you.`,
@@ -138,7 +133,7 @@ function capsules(list: PriceList | null) {
   };
 }
 
-const faqKeys = ["nearMe", "turnaround", "ironing", "dryClean", "missing", "why"] as const;
+const faqKeys = ["nearMe", "turnaround", "ironing", "missing", "why"] as const;
 
 function structuredData(list: PriceList | null) {
   return [
@@ -155,7 +150,7 @@ function structuredData(list: PriceList | null) {
       "@type": "Service",
       "@id": `${pageUrl}#service`,
       name: "Laundry service in Kochi",
-      serviceType: "Laundry, ironing and dry cleaning with pickup and delivery",
+      serviceType: "Laundry and ironing with pickup and delivery",
       description,
       url: pageUrl,
       // The business itself is declared once in the root layout.
@@ -258,8 +253,8 @@ export default async function LaundryServiceKochiPage() {
               <span className="bg-linear-to-r from-iwash-primary to-iwash-secondary bg-clip-text text-transparent">Kochi</span>
             </h1>
             <p className="lede mt-6 max-w-xl">
-              iWash is a laundry app for Kochi (Cochin) and Ernakulam: we wash, iron and dry clean everything in one order at
-              our own facility in Kakkanad. Book online, hand over the bag, and standard delivery brings it back free in 2 days.
+              iWash is a laundry app for Kochi (Cochin) and Ernakulam. Book washing and ironing in one order, and we handle it
+              at our own facility in Kakkanad. Standard delivery brings your order back free in 2 days.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href={site.app.href} size="lg">
@@ -327,8 +322,8 @@ export default async function LaundryServiceKochiPage() {
           <Reveal stagger viewport={{ once: true, amount: 0.05 }} className="mt-10 grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[15rem] md:grid-cols-4 md:gap-4">
             {cards.map((card) => {
               const service = getServicePage(card.slug)!;
-              const price = card.sample ? priceOf(list, card.sample.item, card.sample.service) : null;
-              const tag = card.note ?? (price ? `${card.sample!.label} ${price}` : null);
+              const price = priceOf(list, card.sample.item, card.sample.service);
+              const tag = price ? `${card.sample.label} ${price}` : null;
               return (
                 <RevealItem key={card.slug} className={`motion-reset ${card.span}`}>
                   <Link href={`/services/${card.slug}`} className="group relative block h-full overflow-hidden rounded-3xl">
@@ -397,7 +392,7 @@ export default async function LaundryServiceKochiPage() {
                 </ul>
               ) : null}
               <p className="mt-6 text-sm leading-relaxed text-iwash-ink-soft">
-                Your bill is based on the items we receive and check. Dry cleaning is quoted by phone.{" "}
+                Your bill is based on the items we receive and check.{" "}
                 <Link href="/prices" className={link}>
                   See all laundry prices
                 </Link>
@@ -455,7 +450,7 @@ export default async function LaundryServiceKochiPage() {
             steps={[
               { title: "Book", text: "Choose your services and a pickup slot in the app." },
               { title: "Hand over", text: "Give the bag to the iWash driver at your door." },
-              { title: "Care", text: "We inspect every item before washing, then wash, iron or dry clean it." },
+              { title: "Care", text: "We inspect every item, then wash or iron it according to your booking." },
               { title: "Delivered", text: "It comes back to your door: free in 2 days, or sooner with a paid option." },
             ]}
           />
@@ -672,7 +667,7 @@ export default async function LaundryServiceKochiPage() {
         </div>
       </section>
 
-      <ServiceDock name="Laundry in Kochi" quote={false} />
+      <ServiceDock name="Laundry in Kochi" />
     </div>
   );
 }

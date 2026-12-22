@@ -77,7 +77,7 @@ export const articles: Article[] = [
     date,
     sections: [
       { h: "Plan around the work week", p: ["Pick a pickup slot that matches your commute or a work-from-home day. With standard delivery taking 2 days, a bag sent early in the week is back well before the weekend."] },
-      { h: "Office wear", p: ["Shirts and trousers can go for [ironing only](/services/ironing) or [wash and fold](/services/wash-and-fold). Blazers and occasion wear can be [dry cleaned](/services/dry-cleaning) on quotation."] },
+      { h: "Office wear", p: ["Shirts and trousers can go for [ironing only](/services/ironing) or [wash and fold](/services/wash-and-fold)."] },
       { h: "Close to our facility", p: ["Our laundry is in the Cochin Special Economic Zone in Kakkanad, a short distance from Infopark. See [laundry pickup near Infopark](/locations/infopark)."] },
     ],
     related: ["how-laundry-pickup-and-delivery-works-kochi", "laundry-for-busy-families"],
@@ -104,20 +104,7 @@ export const articles: Article[] = [
       { h: "Ironing", p: ["Pressing removes creases and finishes collars and pleats. It suits office shirts, trousers, kurtas and sarees. [Ironing](/services/ironing) can be booked on its own for clothes you have already washed."] },
       { h: "Choosing", p: ["Ask one question of each garment: will anyone notice creases? If yes, have it pressed. If you want something both washed and pressed, say so when you book or call us. Rates for each are on the [price list](/prices)."] },
     ],
-    related: ["laundry-service-cost-kochi", "dry-cleaning-vs-regular-washing"],
-  },
-  {
-    slug: "dry-cleaning-vs-regular-washing",
-    title: "Dry cleaning vs regular washing",
-    description: "What dry cleaning is, which garments need it, how to read care labels and when ordinary washing is fine.",
-    date,
-    sections: [
-      { h: "The difference", p: ["Washing uses water and detergent. Dry cleaning uses solvents instead of water, which avoids the swelling, shrinking and loss of shape that water can cause in some fabrics."] },
-      { h: "Read the label", p: ["A circle on the care label means professional cleaning. A tub of water means it can be washed. A crossed-out tub means do not wash it in water."] },
-      { h: "Usually dry cleaned", p: ["Structured garments and delicate pieces:"], list: ["Suits, blazers and sherwanis", "Heavily embellished sarees and gowns", "Many silk and wool garments"] },
-      { h: "With iWash", p: ["[Dry cleaning](/services/dry-cleaning) is priced by quotation. Call us with the garments and we give you the price before pickup."] },
-    ],
-    related: ["care-for-silk-sarees-and-expensive-clothing"],
+    related: ["laundry-service-cost-kochi", "laundry-for-infopark-employees"],
   },
   {
     slug: "choose-a-laundry-service-kochi",
@@ -174,9 +161,9 @@ export const articles: Article[] = [
     sections: [
       { h: "After wearing", p: ["Air the garment in shade before putting it away. Blot spills; do not rub. Avoid spraying perfume directly onto silk or zari."] },
       { h: "Storage", p: ["Small steps prevent most damage."], list: ["Wrap silk in a cotton cloth, not plastic.", "Refold along different lines every few months.", "Keep out of sunlight and damp cupboards."] },
-      { h: "Cleaning", p: ["Do not machine wash silk sarees or embellished pieces. Ask for [dry cleaning](/services/dry-cleaning), and point out stains and what they are when you hand the garment over."] },
+      { h: "Cleaning", p: ["Check the care label before washing silk sarees or embellished pieces. If you're unsure how to handle a stain, ask a garment care specialist before treating it."] },
     ],
-    related: ["dry-cleaning-vs-regular-washing"],
+    related: ["laundry-during-kerala-monsoon"],
   },
   {
     slug: "laundry-for-busy-families",

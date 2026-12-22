@@ -10,9 +10,6 @@ Stock photos in `public/service-photos/`. None of them shows iWash staff or prem
 | ironing-1.webp | https://www.shopify.com/stock-photos/photos/white-collar-shirts-on-rack-in-sun | Burst by Shopify (free for commercial use) |
 | ironing-2.webp | https://www.shopify.com/stock-photos/photos/shirts-on-hangers-on-display | Burst by Shopify (free for commercial use) |
 | ironing-3.webp | https://commons.wikimedia.org/wiki/File:20251019_Electric_iron.jpg | CC0 / public domain (Wikimedia Commons) |
-| dry-cleaning-1.webp | https://www.shopify.com/stock-photos/photos/three-piece-suit | Burst by Shopify (free for commercial use) |
-| dry-cleaning-2.webp | https://www.shopify.com/stock-photos/photos/wedding-dress-hung-up-by-a-window | Burst by Shopify (free for commercial use) |
-| dry-cleaning-3.webp | https://www.shopify.com/stock-photos/photos/tailored-suit | Burst by Shopify (free for commercial use) |
 | inner-wear-1.webp | https://commons.wikimedia.org/wiki/File:Face_socks.png | CC0 / public domain (Wikimedia Commons) |
 | inner-wear-2.webp | https://www.shopify.com/stock-photos/photos/purple-socks-on-a-line | Burst by Shopify (free for commercial use) |
 | inner-wear-3.webp | https://www.shopify.com/stock-photos/photos/white-cotton-t-shirts-on-store-rack | Burst by Shopify (free for commercial use) |

@@ -22,8 +22,7 @@ export type PriceRule =
   | { kind: "category"; category: string; extra?: string[] }
   | { kind: "names"; names: string[]; service: ServiceType }
   | { kind: "match"; pattern: string }
-  | { kind: "delivery" }
-  | { kind: "quote" };
+  | { kind: "delivery" };
 
 /** One colour theme for every service page. accent: text on white. glow: text on dark. deep: dark fill. tint: pale fill. */
 export const servicePalette = { accent: "#0e7490", glow: "#a5f3fc", deep: "#083344", tint: "#e9fbfd" };
@@ -172,60 +171,7 @@ export const servicePages: ServicePage[] = [
     ],
     price: { kind: "names", service: "ironing-only", names: ["Shirt", "T-Shirt", "Pants", "Jeans", "Churidar Top", "Saree", "Long Kurta", "Blazer"] },
     faqs: [book("an ironing pickup"), itemised, { q: "Can I send only ironing?", a: "Yes. Ironing is a service on its own, collected and returned the same way as a laundry order." }],
-    related: ["wash-and-fold", "apparel", "dry-cleaning"],
-  },
-  {
-    slug: "dry-cleaning",
-    name: "Dry Cleaning",
-    title: "Dry Cleaning with Pickup in Kochi",
-    description: "Dry cleaning for suits and occasion wear in Kochi, collected from your door. Call iWash for a quote before pickup.",
-    hero: "layers",
-    story: "index",
-    bento: {
-      layout: "c",
-      caption: "Suits and occasion wear, handled with care.",
-      fact: { value: "Quote first", label: "Tell us the garments and know the price before pickup." },
-      send: ["Suits", "Blazers", "Occasion sarees", "Gowns", "Sherwanis", "Formal jackets"],
-      care: ["Call us with your garments", "Agree the quote", "We collect from your door", "Returned to you"],
-    },
-    word: "Occasion",
-    headline: ["Your best clothes,", "looked after."],
-    intro: "Suits and occasion wear need more than a home wash. Call us for a quote and we collect them from your door.",
-    storyTitle: "For the pieces you can't risk",
-    pairs: [
-      {
-        problem: "The label says dry clean only",
-        detail: "A home wash can ruin the shape of a good jacket.",
-        solution: "Send it for dry cleaning",
-        answer: "Call us with what you have. We quote for it and arrange the pickup.",
-      },
-      {
-        problem: "No time to visit the shop",
-        detail: "Dropping off and picking up means two trips through traffic.",
-        solution: "Collected and returned",
-        answer: "We pick up from your door and bring it back to the same door, like any other order.",
-      },
-      {
-        problem: "Surprise charges",
-        detail: "You only find out the price when you collect.",
-        solution: "A quote up front",
-        answer: "Dry cleaning is priced by quote, agreed with you on the phone before we collect.",
-      },
-    ],
-    marquee: ["Suits", "Gowns", "Blazers", "Occasion wear"],
-    band: "Ready when the invitation arrives.",
-    photos: [
-      shot("dry-cleaning", 1, 1700, 1134, "A man adjusting the jacket of a dark three-piece suit.", "50% 30%"),
-      shot("dry-cleaning", 2, 1100, 1650, "A white wedding gown hanging beside a window.", "50% 20%"),
-      shot("dry-cleaning", 3, 1100, 1649, "A man in a tailored blue suit and bow tie.", "50% 25%"),
-    ],
-    price: { kind: "quote" },
-    faqs: [
-      { q: "How much does dry cleaning cost?", a: "It depends on the garment, so it is priced by quote. Call us before you book." },
-      reach,
-      { q: "Can I send dry cleaning with my laundry?", a: "Yes. Tell us when you call and we will collect everything together." },
-    ],
-    related: ["ironing", "apparel", "shoe-cleaning"],
+    related: ["wash-and-fold", "apparel", "express-laundry"],
   },
   {
     slug: "inner-wear",
@@ -330,7 +276,7 @@ export const servicePages: ServicePage[] = [
     ],
     price: { kind: "category", category: "Apparel" },
     faqs: [book("a clothing pickup"), itemised, { q: "Do you take sarees and traditional wear?", a: "Yes. Sarees, dhotis, pattupavadas, pardhas and more are on the price list." }],
-    related: ["ironing", "wash-and-fold", "dry-cleaning"],
+    related: ["ironing", "wash-and-fold", "inner-wear"],
   },
   {
     slug: "carpet-cleaning",
@@ -635,7 +581,7 @@ export const servicePages: ServicePage[] = [
     ],
     price: { kind: "category", category: "Footwears" },
     faqs: [book("a shoe pickup"), itemised, { q: "Can I send shoes with my clothes?", a: "Yes, in the same pickup. Please keep them in a separate bag." }],
-    related: ["apparel", "dry-cleaning", "wash-and-fold"],
+    related: ["apparel", "inner-wear", "wash-and-fold"],
   },
   {
     slug: "express-laundry",
@@ -686,7 +632,7 @@ export const servicePages: ServicePage[] = [
       layout: "d",
       caption: "Your door to ours and back.",
       fact: { value: "Your slot", label: "Pick the pickup time that suits your day." },
-      send: ["Laundry", "Ironing", "Dry cleaning", "Carpets", "Curtains", "Shoes"],
+      send: ["Laundry", "Ironing", "Bedding", "Carpets", "Curtains", "Shoes"],
       care: ["Book a slot", "Hand over at the door", "Cleaned at our facility", "Delivered back"],
     },
     word: "Doorstep",
@@ -722,7 +668,7 @@ export const servicePages: ServicePage[] = [
     ],
     price: { kind: "delivery" },
     faqs: [book("a pickup"), reach, { q: "Do I need to count my clothes first?", a: "No. The bill is based on the items we receive and check." }],
-    related: ["wash-and-fold", "ironing", "dry-cleaning"],
+    related: ["wash-and-fold", "ironing", "express-laundry"],
   },
 ];
 

@@ -11,8 +11,6 @@ import { SERVICE_LABELS, type ServiceType } from "@/lib/format";
  *   - "ironing-only" orders bill each item at its `ironingPrice`
  *   - `regularPrice`, when set, is the higher list price shown struck through
  *   - `priceByWeight` items are billed per kilogram, not per piece
- * The ERP also stores a dry-cleaning multiplier, but no dry-cleaning orders
- * exist to confirm how it is applied, so no dry-cleaning price is published.
  *
  * Items and categories that are inactive or flagged `hideOnMobile` (the
  * ERP's "not customer-facing" flag) are left out.

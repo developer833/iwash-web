@@ -29,7 +29,7 @@ export const areaExtras: Record<string, AreaExtra> = {
       { label: "Cochin Special Economic Zone on Wikipedia", href: "https://en.wikipedia.org/wiki/Cochin_Special_Economic_Zone" },
     ],
     near: "in Kakkanad",
-    services: ["wash-and-fold", "ironing", "bedsheets-and-covers", "dry-cleaning", "express-laundry", "shoe-cleaning"],
+    services: ["wash-and-fold", "ironing", "bedsheets-and-covers", "bath-linen", "express-laundry", "shoe-cleaning"],
   },
   infopark: {
     about: [
@@ -41,7 +41,7 @@ export const areaExtras: Record<string, AreaExtra> = {
       { label: "Infopark Kochi on Wikipedia", href: "https://en.wikipedia.org/wiki/Infopark,_Kochi" },
     ],
     near: "near Infopark",
-    services: ["ironing", "wash-and-fold", "dry-cleaning", "express-laundry", "bedsheets-and-covers", "shoe-cleaning"],
+    services: ["ironing", "wash-and-fold", "apparel", "express-laundry", "bedsheets-and-covers", "shoe-cleaning"],
   },
   palarivattom: {
     about: [
@@ -53,7 +53,7 @@ export const areaExtras: Record<string, AreaExtra> = {
       { label: "Kochi Metro Rail Limited", href: "https://kochimetro.org" },
     ],
     near: "in Palarivattom",
-    services: ["wash-and-fold", "ironing", "apparel", "bedsheets-and-covers", "dry-cleaning", "curtain-cleaning"],
+    services: ["wash-and-fold", "ironing", "apparel", "bedsheets-and-covers", "blankets", "curtain-cleaning"],
   },
   aluva: {
     about: [
@@ -65,7 +65,7 @@ export const areaExtras: Record<string, AreaExtra> = {
       { label: "Periyar river on Wikipedia", href: "https://en.wikipedia.org/wiki/Periyar_(river)" },
     ],
     near: "in Aluva",
-    services: ["wash-and-fold", "ironing", "bedsheets-and-covers", "blankets", "curtain-cleaning", "dry-cleaning"],
+    services: ["wash-and-fold", "ironing", "bedsheets-and-covers", "blankets", "curtain-cleaning", "carpet-cleaning"],
   },
   pukkattupady: {
     about: [

@@ -9,7 +9,6 @@ type Row = { name: string; values: string[] };
 const money = (item: PriceItem, price: number) => `${formatRupees(price)}${item.perKg ? " per kg" : ""}`;
 
 function rowsFor(list: PriceList, rule: PriceRule): Row[] {
-  if (rule.kind === "quote") return [];
   if (rule.kind === "delivery") {
     return list.delivery.map((d) => ({ name: d.name, values: [d.price === 0 ? "Free" : formatRupees(d.price)] }));
   }
@@ -31,7 +30,7 @@ function rowsFor(list: PriceList, rule: PriceRule): Row[] {
 
 /** Current prices for one service, read from the same list as /prices. */
 export async function ServicePrices({ name, rule }: { name: string; rule: PriceRule }) {
-  const list = rule.kind === "quote" ? null : await getPriceList();
+  const list = await getPriceList();
   const rows = list ? rowsFor(list, rule) : [];
   const link = "font-semibold text-[var(--accent)] underline underline-offset-4";
 

@@ -114,8 +114,7 @@ export function ServicesCarousel({ cards }: { cards: CarouselCard[] }) {
 function Card({ card, clone }: { card: CarouselCard; clone: boolean }) {
   const detail = `/services/${card.slug}`;
   const tabIndex = clone ? -1 : undefined;
-  const isCall = card.href.startsWith("tel:");
-  const cta = isCall ? "Call for a quote" : card.href === "/download" ? "Get the app" : "See prices";
+  const cta = card.href === "/download" ? "Get the app" : "See prices";
   const linkClass = "mt-4 text-sm font-bold text-iwash-primary underline-offset-4 hover:underline";
 
   return (
@@ -155,15 +154,9 @@ function Card({ card, clone }: { card: CarouselCard; clone: boolean }) {
             </Link>
           </div>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-iwash-ink-soft">{card.text}</p>
-          {isCall ? (
-            <a href={card.href} tabIndex={tabIndex} className={linkClass}>
-              {cta} &rarr;
-            </a>
-          ) : (
-            <Link href={card.href} tabIndex={tabIndex} className={linkClass}>
-              {cta} &rarr;
-            </Link>
-          )}
+          <Link href={card.href} tabIndex={tabIndex} className={linkClass}>
+            {cta} &rarr;
+          </Link>
         </div>
       </article>
     </li>

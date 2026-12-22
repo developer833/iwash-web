@@ -56,12 +56,12 @@ function Copy({ page, dark = false, center = false }: Props & { dark?: boolean; 
           {site.app.label}
         </ButtonLink>
         <a
-          href={page.price.kind === "quote" ? site.contact.phoneHref : "#prices"}
+          href="#prices"
           className={`inline-flex h-14 items-center rounded-[3px] px-7 text-base font-semibold ring-1 ring-inset transition-colors ${
             dark ? "text-white ring-white/50 hover:bg-white/15" : "text-iwash-neutral ring-iwash-neutral/25 hover:bg-iwash-neutral hover:text-white"
           }`}
         >
-          {page.price.kind === "quote" ? "Call for a quote" : "See prices"}
+          See prices
         </a>
       </div>
     </div>
@@ -254,7 +254,7 @@ function Layers({ page }: Props) {
             Collected from your door
           </motion.p>
           <motion.p className={`${chip} -right-2 bottom-10 md:-right-6`} style={on ? { y: slow } : undefined}>
-            {page.price.kind === "quote" ? "Quote before pickup" : "GST included"}
+            GST included
           </motion.p>
         </div>
       </div>

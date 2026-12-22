@@ -77,7 +77,7 @@ export default async function AreaPage({ params }: PageProps<"/locations/[slug]"
     ...content.faqs,
     { q: `Is there a laundry service near me in ${name}?`, a: `Yes. iWash collects from your door ${extra.near}, including ${subs.slice(0, 4).join(", ")} and nearby localities, so there is no shop to travel to. Book a pickup slot in the app.` },
     { q: `How long does laundry take in ${name}?`, a: `${site.delivery.summary} Confirm the date for bulky or delicate items when you book.` },
-    { q: `Do you offer ironing and dry cleaning ${extra.near}?`, a: `Yes. Ironing is a service on its own and wash and fold covers everyday clothes. For dry cleaning, call us with your garments and we give you a quote before pickup.` },
+    { q: `Can I book ironing on its own ${extra.near}?`, a: "Yes. You can book ironing on its own or choose wash and fold for everyday clothes." },
     { q: `Is laundry charged per kg in ${name}?`, a: "No. Most items are priced individually and every price includes GST, so you know the cost before we collect. Only a few bulky items, such as carpets and curtains, are priced per kilogram." },
   ];
 
@@ -97,7 +97,7 @@ export default async function AreaPage({ params }: PageProps<"/locations/[slug]"
       "@type": "Service",
       "@id": `${pageUrl}#service`,
       name: `Laundry pickup and delivery in ${name}`,
-      serviceType: "Laundry and dry cleaning pickup and delivery",
+      serviceType: "Laundry and ironing pickup and delivery",
       description: content.intro,
       url: pageUrl,
       image: `${site.url}${photos[0].src}`,
@@ -208,7 +208,7 @@ export default async function AreaPage({ params }: PageProps<"/locations/[slug]"
 
         {/* Services */}
         <section aria-labelledby="area-services" className={`${shell} soft-in`}>
-          <h2 id="area-services" className={h2}>Wash and fold, ironing and dry cleaning {extra.near}</h2>
+          <h2 id="area-services" className={h2}>Laundry and ironing {extra.near}</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-iwash-ink-soft">
             Everything is collected from your door in {name}, cleaned at our own facility and delivered back.
           </p>

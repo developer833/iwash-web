@@ -34,9 +34,9 @@ export const site = {
   city: "Kochi",
   /** Service coverage shown on the generic pages: the whole state, not a short list of towns. */
   region: "Kerala",
-  tagline: "Laundry and dry cleaning, picked up and delivered all over Kerala",
+  tagline: "Laundry picked up and delivered all over Kerala",
   description:
-    "Doorstep laundry and dry cleaning pickup and delivery from iWash in Kochi and across Kerala. New customers get 50% off their first order in the app.",
+    "Doorstep laundry pickup and delivery from iWash in Kochi and across Kerala. New customers get 50% off their first order in the app.",
   logo: { src: "/logo.png", width: 375, height: 208 },
 
   /** Launch offer, shown in the hero, the offer band and the download section. */
@@ -90,7 +90,7 @@ export const site = {
     {
       slug: "kakkanad",
       name: "Kakkanad",
-      blurb: "Doorstep laundry and dry cleaning pickup for homes and apartments across Kakkanad.",
+      blurb: "Doorstep laundry pickup for homes and apartments across Kakkanad.",
     },
     {
       slug: "infopark",
@@ -100,7 +100,7 @@ export const site = {
     {
       slug: "palarivattom",
       name: "Palarivattom",
-      blurb: "Laundry and dry cleaning collected from and delivered to addresses in Palarivattom.",
+      blurb: "Laundry pickup and delivery for homes in Palarivattom.",
     },
     {
       slug: "aluva",
@@ -185,7 +185,7 @@ export const site = {
     },
     {
       q: "What services do you offer?",
-      a: "Wash and fold, ironing, bedding, curtain, carpet and shoe cleaning, with pickup from and delivery to your door. For dry cleaning, call us for a quote.",
+      a: "Wash and fold, ironing, bedding, curtain, carpet and shoe cleaning, with pickup from and delivery to your door.",
     },
     {
       q: "How long does delivery take?",

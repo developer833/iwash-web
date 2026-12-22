@@ -37,7 +37,7 @@ export const locations: Record<string, LocationContent> = {
     slug: "kakkanad",
     title: "Laundry Pickup & Delivery in Kakkanad, Kochi",
     description:
-      "Laundry service in Kakkanad with doorstep pickup and delivery. Wash & fold, ironing and dry cleaning from our Cochin SEZ facility, priced per item with GST.",
+      "Laundry service in Kakkanad with doorstep pickup and delivery. Wash & fold and ironing from our Cochin SEZ facility, priced per item with GST.",
     heading: "Laundry pickup and delivery in Kakkanad",
     intro:
       "iWash collects laundry from homes, apartments and offices across Kakkanad, washes and finishes it at our own facility inside the Cochin Special Economic Zone, and brings it back to your door. Book a pickup slot in the app, hand the bag over, and that is the whole job.",
@@ -101,10 +101,6 @@ export const locations: Record<string, LocationContent> = {
         a: "Pricing is per item and depends on the service. A few bulky items are priced per kilogram. Every price includes GST, and the current list is on our prices page. Your bill is based on the items we actually receive.",
       },
       {
-        q: "Do you do dry cleaning in Kakkanad?",
-        a: "Yes. Call us with the garments you have and we will give you a quote before pickup.",
-      },
-      {
         q: "Do you take bulk or business laundry from Kakkanad offices?",
         a: "Yes. Email or call us with what you need and how often, and we will arrange a regular pickup.",
       },
@@ -115,7 +111,7 @@ export const locations: Record<string, LocationContent> = {
     slug: "infopark",
     title: "Laundry Pickup & Delivery near Infopark, Kochi",
     description:
-      "Laundry service near Infopark with doorstep pickup and delivery. Wash & fold, ironing and dry cleaning from our Cochin SEZ facility, priced per item with GST.",
+      "Laundry service near Infopark with doorstep pickup and delivery. Wash & fold and ironing from our Cochin SEZ facility, priced per item with GST.",
     heading: "Laundry pickup and delivery near Infopark",
     intro:
       "Whether you work at Infopark or live nearby, iWash collects your laundry from your door, washes and finishes it at our own facility in the Cochin Special Economic Zone, and brings it back. Book a slot in the app that fits around your shift and let the week's laundry take care of itself.",
@@ -186,7 +182,7 @@ export const locations: Record<string, LocationContent> = {
     slug: "palarivattom",
     title: "Laundry Pickup & Delivery in Palarivattom, Kochi",
     description:
-      "Laundry service in Palarivattom with doorstep pickup and delivery. Wash & fold, ironing and dry cleaning, priced per item with GST. Book in the iWash app.",
+      "Laundry service in Palarivattom with doorstep pickup and delivery. Wash & fold and ironing, priced per item with GST. Book in the iWash app.",
     heading: "Laundry pickup and delivery in Palarivattom",
     intro:
       "iWash collects laundry from homes and apartments in Palarivattom and the neighbourhoods around it, cleans and finishes it at our own facility in the Cochin SEZ, and delivers it back to your door. Choose a slot in the app and skip the trip to the laundromat.",
@@ -248,10 +244,6 @@ export const locations: Record<string, LocationContent> = {
         q: "How much does laundry cost?",
         a: "Pricing is per item and depends on the service. A few bulky items are priced per kilogram. Every price includes GST, and the current list is on our prices page.",
       },
-      {
-        q: "Do you do dry cleaning in Palarivattom?",
-        a: "Yes. Call us with the garments you have and we will give you a quote before pickup.",
-      },
     ],
   },
 
@@ -259,7 +251,7 @@ export const locations: Record<string, LocationContent> = {
     slug: "aluva",
     title: "Laundry Pickup & Delivery in Aluva, Kochi",
     description:
-      "Laundry service in Aluva with doorstep pickup and delivery. Wash & fold, ironing and dry cleaning, priced per item with GST. Book in the iWash app.",
+      "Laundry service in Aluva with doorstep pickup and delivery. Wash & fold and ironing, priced per item with GST. Book in the iWash app.",
     heading: "Laundry pickup and delivery in Aluva",
     intro:
       "iWash collects laundry from households in Aluva, cleans and finishes it at our own facility in the Cochin SEZ, and delivers it back to your door. Book a pickup slot in the app, hand the bag over, and get it back finished.",
@@ -332,7 +324,7 @@ export const locations: Record<string, LocationContent> = {
     slug: "pukkattupady",
     title: "Laundry Pickup & Delivery in Pukkattupady, Kochi",
     description:
-      "Laundry service in Pukkattupady with doorstep pickup and delivery. Wash & fold, ironing and dry cleaning, priced per item with GST. Book in the iWash app.",
+      "Laundry service in Pukkattupady with doorstep pickup and delivery. Wash & fold and ironing, priced per item with GST. Book in the iWash app.",
     heading: "Laundry pickup and delivery in Pukkattupady",
     intro:
       "iWash collects laundry from homes in Pukkattupady and the villages around it, cleans and finishes it at our own facility in the Cochin SEZ, and brings it back to your door. Pick a time slot in the app and we do the rest.",
@@ -389,10 +381,6 @@ export const locations: Record<string, LocationContent> = {
       {
         q: "How much does laundry cost?",
         a: "Pricing is per item and depends on the service, with a few bulky items priced per kilogram. Every price includes GST. The current list is on our prices page.",
-      },
-      {
-        q: "Do you do dry cleaning?",
-        a: "Yes. Call us with the garments you have and we will give you a quote before pickup.",
       },
     ],
   },

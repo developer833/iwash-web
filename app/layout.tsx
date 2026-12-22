@@ -11,7 +11,7 @@ import { FloatingContact } from "@/components/site/FloatingContact";
 import { Analytics } from "@/components/site/Analytics";
 import "./globals.css";
 
-const title = `${site.name} | Doorstep Laundry & Dry Cleaning in ${site.region}`;
+const title = `${site.name} | Doorstep Laundry in ${site.region}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "DryCleaningOrLaundry",
+  "@type": "LocalBusiness",
   "@id": `${site.url}/#business`,
   name: site.name,
   legalName: site.legalName,
